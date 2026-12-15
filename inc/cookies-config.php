@@ -1,33 +1,86 @@
-<?php 
+<?php
+/**
+ * Google Tag Manager & Google Consent Mode v2 configuration.
+ *
+ * Loaded automatically by functions.php and consumed via js_get_cookies_config()
+ * in StarterSite::add_to_context().
+ */
 
-$context['cookies_cfg'] = array(
-	// Required since consent mode v2
-	array('slug' => 'ad_storage', 'function' => "consentGrantedAdStorage", "type" => "marketing", 'active' => true ),
-	array('slug' => 'ad_user_data', 'function' => "consentGrantedAdUserData", "type" => "marketing", 'active' => true ),
-	array('slug' => 'ad_personalization', 'function' => "consentGrantedAdPersonnalisation", "type" => "marketing", 'active' => true ),
-	array('slug' => 'analytics_storage', 'function' => "consentGrantedAnaliticsStorage", "type" => "analytics", 'active' => true ),
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-	// Additionnal
-	array('slug' => 'functionality_storage', 'function' => "consentGrantedFunctionalityStorage", "type" => "necessary", 'active' => true ),
-	array('slug' => 'personalization_storage', 'function' => "consentGrantedPersonnalisationStorage", "type" => "necessary", 'active' => true ),
-	array('slug' => 'security_storage', 'function' => "consentGrantedSecurityStorage", "type" => "necessary", 'active' => true ),
-);
-
-// Cookie consent types
-$context['cookies_types'] = array(
-	array(
-		'slug' => 'necessary', 
-		'title' => __("Nécessaire", "Cookie-banner"), 
-		'infos' => __("Comprend les cookies relatifs au fonctionnement et à la sécurité du site internet. Si ces cookies ne sont pas acceptés, ce pop-up ne se fermera jamais définitivement étant donné que vous n'aurez pas consenti à ce que nous enregistrons votre choix concernant les cookies relatifs au fonctionnement du site.", 'Cookie-banner'),
-	),
-	array(
-		'slug' => 'analytics', 
-		'title' => __("Analitics", "Cookie-banner"), 
-		'infos' => __("Permet d'enregistrer le trafic des utilisateurs naviguant sur le site internet.", 'Cookie-banner'),
-	),
-	array(
-		'slug' => 'marketing', 
-		'title' => __("Marketing", "Cookie-banner"), 
-		'infos' => __("Catégorie de cookies utilisée à des fins purement commerciales et publicitaires.", 'Cookie-banner'),
-	),
-);
+if ( ! function_exists( 'js_get_cookies_config' ) ) {
+	function js_get_cookies_config() {
+		return [
+			'gtm_id'        => 'GTM-M5G7VDFD',
+			'ttl_days'      => 180, // 6 months (APD Belgium / GDPR recommendation)
+			'cookies_cfg'   => [
+				// Required since Google Consent Mode v2
+				[
+					'slug'    => 'ad_storage',
+					'type'    => 'marketing',
+					'default' => 'denied',
+					'active'  => true,
+				],
+				[
+					'slug'    => 'ad_user_data',
+					'type'    => 'marketing',
+					'default' => 'denied',
+					'active'  => true,
+				],
+				[
+					'slug'    => 'ad_personalization',
+					'type'    => 'marketing',
+					'default' => 'denied',
+					'active'  => true,
+				],
+				[
+					'slug'    => 'analytics_storage',
+					'type'    => 'analytics',
+					'default' => 'denied',
+					'active'  => true,
+				],
+				[
+					'slug'    => 'personalization_storage',
+					'type'    => 'marketing',
+					'default' => 'denied',
+					'active'  => true,
+				],
+				// Strictly necessary (exempt from consent under ePrivacy / GDPR)
+				[
+					'slug'    => 'functionality_storage',
+					'type'    => 'necessary',
+					'default' => 'granted',
+					'active'  => true,
+				],
+				[
+					'slug'    => 'security_storage',
+					'type'    => 'necessary',
+					'default' => 'granted',
+					'active'  => true,
+				],
+			],
+			'cookies_types' => [
+				[
+					'slug'     => 'necessary',
+					'title'    => __( 'Nécessaires', 'Cookie-banner' ),
+					'infos'    => __( 'Indispensables au fonctionnement, à la sécurité du site et à la mémorisation de vos préférences de consentement. Toujours actifs.', 'Cookie-banner' ),
+					'required' => true,
+				],
+				[
+					'slug'     => 'analytics',
+					'title'    => __( 'Analytics', 'Cookie-banner' ),
+					'infos'    => __( "Permet de mesurer l'audience et d'améliorer les performances du site.", 'Cookie-banner' ),
+					'required' => false,
+				],
+				[
+					'slug'     => 'marketing',
+					'title'    => __( 'Marketing & personnalisation', 'Cookie-banner' ),
+					'infos'    => __( 'Permet de personnaliser le contenu et de mesurer la pertinence de nos campagnes.', 'Cookie-banner' ),
+					'required' => false,
+				],
+			],
+		];
+	}
+}

@@ -6,6 +6,11 @@
 	{% include 'tpl-parts/head.twig' %}
 
 	<body class="{{ body_class }}" data-template="base.twig" itemscope itemtype="https://schema.org/{{ seo.page_schema_type|default('WebPage') }}"{% if seo.webpage_id %} itemid="{{ seo.webpage_id }}"{% endif %}>
+		{% if gtm_id and fn('get_option', 'blog_public') == 1 %}
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		{% endif %}
 
 		{% include "tpl-parts/header.twig" %}
 

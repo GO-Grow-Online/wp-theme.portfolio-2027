@@ -52,6 +52,15 @@
             font-size: 0.9rem;
         }
 
+        input[type="checkbox"]:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        &--required label {
+            cursor: default;
+        }
+
         small {
             display: block;
             margin-top: 0.25rem;

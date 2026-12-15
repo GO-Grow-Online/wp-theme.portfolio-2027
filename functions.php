@@ -54,8 +54,14 @@ class StarterSite extends Site {
             $context['g'] = get_fields('options');
         }
 
-        // Cookie consent settings
-        $context['cookies_params'] = require __DIR__ . '/inc/cookies-config.php';
+        // Cookie consent & GTM settings
+        if ( function_exists( 'js_get_cookies_config' ) ) {
+            $cookies_config           = js_get_cookies_config();
+            $context['gtm_id']        = $cookies_config['gtm_id'];
+            $context['cookies_ttl']   = $cookies_config['ttl_days'];
+            $context['cookies_cfg']   = $cookies_config['cookies_cfg'];
+            $context['cookies_types'] = $cookies_config['cookies_types'];
+        }
         $context['site'] = $this;
 
         return $context;

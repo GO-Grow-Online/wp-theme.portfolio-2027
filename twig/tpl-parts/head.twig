@@ -19,30 +19,48 @@
     
     <!-- SEO meta tags, Open Graph, Twitter/X Cards & favicons are managed in inc/seo-meta.php -->
 
-    {% set gtm_id = "GTM-M5G7VDFD" %}
-    {% if gtm_id %}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ gtm_id }}"></script>
+    {% if gtm_id and fn('get_option', 'blog_public') == 1 %}
+    <!-- Google Consent Mode v2 (MUST execute BEFORE Google Tag Manager) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
 
-        gtag('config', '{{ gtm_id }}');
+        (function () {
+            var defaultConsent = {
+                {% for setting in cookies_cfg|filter(setting => setting.active == true) %}
+                '{{ setting.slug }}': '{{ setting.default|default('denied') }}',
+                {% endfor %}
+                'wait_for_update': 500
+            };
+
+            var storedState = null;
+            try {
+                var raw = localStorage.getItem('consentMode');
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && parsed.version === 2 && parsed.expiresAt && parsed.expiresAt > Date.now() && parsed.state) {
+                        storedState = parsed.state;
+                    } else {
+                        localStorage.removeItem('consentMode');
+                    }
+                }
+            } catch (e) {}
+
+            if (storedState) {
+                gtag('consent', 'default', storedState);
+            } else {
+                gtag('set', 'ads_data_redaction', true);
+                gtag('consent', 'default', defaultConsent);
+            }
+        })();
     </script>
 
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        if(localStorage.getItem('consentMode') === null){
-            gtag('consent', 'default', {
-            {% for setting in cookies_cfg|filter(setting => setting.active == true) %}
-                '{{ setting.slug }}': 'denied',
-            {% endfor %}
-            });
-        } else {
-            gtag('consent', 'default', JSON.parse(localStorage.getItem('consentMode')));
-        }
-    </script>    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ gtm_id }}');</script>
+    <!-- End Google Tag Manager -->
     {% endif %}
 </head>

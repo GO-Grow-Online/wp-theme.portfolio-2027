@@ -1,4 +1,4 @@
-<div class="cookie-banner card card__body ctn" id="cookie-banner" data-page="welcome">
+<div class="cookie-banner card card__body ctn" id="cookie-banner" role="dialog" aria-label="{{ __('Gestion des cookies', 'Cookie-banner') }}" data-page="welcome">
 
     <div data-page="welcome" aria-hidden="false">
         {% set content = g.cookies_banner.welcome %}
@@ -10,9 +10,9 @@
         <div class="ctn-wysiwyg wysiwyg">{{ content.ctn }}</div>
 
         <div class="cookie-banner-options btn-group">
-            <button class="btn btn--dark js--close js--acceptAllCookies" data-close="cookie-banner">{{ __("Tout accepter", 'Cookie-banner') }}</button>
-            <button class="btn btn--white js--editCookies">{{ __("Personnaliser", 'Cookie-banner') }}</button>
-            <button class="btn btn--white js--close js--refuseCookies" data-close="cookie-banner">{{ __("Refuser", 'Cookie-banner') }}</button>
+            <button type="button" class="btn btn--dark js--close js--acceptAllCookies" data-close="cookie-banner">{{ __("Tout accepter", 'Cookie-banner') }}</button>
+            <button type="button" class="btn btn--white js--editCookies">{{ __("Personnaliser", 'Cookie-banner') }}</button>
+            <button type="button" class="btn btn--white js--close js--refuseCookies" data-close="cookie-banner">{{ __("Refuser", 'Cookie-banner') }}</button>
         </div>
     </div>
 
@@ -27,91 +27,185 @@
 
         <ul>
             {% for type in cookies_types %}
-            <li class="cookie-banner-option">
+            <li class="cookie-banner-option{% if type.required %} cookie-banner-option--required{% endif %}">
                 <p>
-                    <input type="checkbox" aria-labelledby="cookie-consent-label-{{ type.slug }}" id="cookie-consent-{{ type.slug }}"/>
+                    <input
+                        type="checkbox"
+                        aria-labelledby="cookie-consent-label-{{ type.slug }}"
+                        id="cookie-consent-{{ type.slug }}"
+                        {% if type.required %}checked disabled aria-disabled="true"{% endif %}
+                    />
                     <label for="cookie-consent-{{ type.slug }}" id="cookie-consent-label-{{ type.slug }}">{{ type.title }}</label> <br>
                     <small>{{ type.infos }}</small>
                 </p>
             </li>
             {% endfor %}
         </ul>
-        
+
         <div class="cookie-banner-options btn-group">
-            <button class="btn btn--white js--toWelcomeCookies">{{ __("Retour", 'Cookie-banner') }}</button>
-            <button class="btn btn--dark js--acceptSelectedCookies js--close" data-close="cookie-banner">{{ __("Accepter les cookies sélectionnés", 'Cookie-banner') }}</button>
+            <button type="button" class="btn btn--white js--toWelcomeCookies">{{ __("Retour", 'Cookie-banner') }}</button>
+            <button type="button" class="btn btn--dark js--acceptSelectedCookies js--close" data-close="cookie-banner">{{ __("Enregistrer mes préférences", 'Cookie-banner') }}</button>
         </div>
     </div>
 
-    
-    <script>   
+    <script>
+        (function () {
+            var STORAGE_KEY = 'consentMode';
+            var CONSENT_VERSION = 2;
+            var CONSENT_TTL_MS = {{ cookies_ttl|default(180) }} * 24 * 60 * 60 * 1000;
 
-        var cookie_banner = document.getElementById('cookie-banner');
+            var cookieBanner = document.getElementById('cookie-banner');
+            if (!cookieBanner) return;
 
-        // All cookies settings are editable trough function.php
-
-        // If no consent has been registered, open cookies popup
-        setTimeout(() => {
-            if(localStorage.getItem('consentMode') === null) { document.querySelector('body').classList.add('cookie-banner--open'); }
-        }, 2000);
-
-        // Allow all cookies
-        document.querySelector('.js--acceptAllCookies').addEventListener('click', function() { 
-            setConsent({ 
-                {% for type in cookies_types %}
-                {{ type.slug }}: true, 
-                {% endfor %}
-            }); 
-        });
-
-        // Allow selected cookies
-        document.querySelector('.js--acceptSelectedCookies').addEventListener('click', function() { 
-            cookie_goto_tab('welcome');
-            setConsent({ 
-                {% for type in cookies_types %}
-                {{ type.slug }}: document.getElementById('cookie-consent-{{ type.slug }}').checked, 
-                {% endfor %}
-            }); 
-        });
-
-        // Block all cookies
-        document.querySelector('.js--refuseCookies').addEventListener('click', function() { 
-            setConsent({ 
-                {% for type in cookies_types %}
-                {{ type.slug }}: false, 
-                {% endfor %}
-            }); 
-        });
-
-                
-        // Cookie banner interactions
-        function cookie_goto_tab(tab) {
-            cookie_banner.setAttribute("data-page", tab); 
-            document.querySelectorAll('.cookie-banner > div').forEach(el => { el.setAttribute("aria-hidden", "true"); });
-            document.querySelector('.cookie-banner > div[data-page='+ tab +']').setAttribute("aria-hidden", "false");
-        }
-
-        document.querySelector('.js--editCookies').addEventListener('click', function() {  cookie_goto_tab('edit'); });
-        document.querySelector('.js--toWelcomeCookies').addEventListener('click', function() {  cookie_goto_tab('welcome'); });
-
-    
-        // Function to set consent regarding selected options
-        {% for setting in cookies_cfg|filter(setting => setting.active == true) %}
-        function {{ setting.function }}() { gtag('consent', 'update', { '{{ setting.slug }}': 'granted' }); }
-        {% endfor %}
-    
-        function setConsent(consent) {
-            const consentMode = {
+            var activeSettings = [
                 {% for setting in cookies_cfg|filter(setting => setting.active == true) %}
-                '{{ setting.slug }}': consent.{{ setting.type }} ? 'granted' : 'denied',
+                { slug: '{{ setting.slug }}', type: '{{ setting.type }}' },
                 {% endfor %}
-            };
-    
-            if (consentMode.functionality_storage == "granted") {                
-                gtag('consent', 'update', consentMode);  
-                localStorage.setItem('consentMode', JSON.stringify(consentMode));
-            }        
-        }
+            ];
 
+            var consentTypes = [
+                {% for type in cookies_types %}
+                { slug: '{{ type.slug }}', required: {{ type.required ? 'true' : 'false' }} },
+                {% endfor %}
+            ];
+
+            function readStoredConsent() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return null;
+                    var parsed = JSON.parse(raw);
+                    if (parsed && parsed.version === CONSENT_VERSION && parsed.expiresAt && parsed.expiresAt > Date.now() && parsed.state) {
+                        return parsed;
+                    }
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (e) {}
+                return null;
+            }
+
+            function syncCheckboxes() {
+                var stored = readStoredConsent();
+                consentTypes.forEach(function (type) {
+                    var input = document.getElementById('cookie-consent-' + type.slug);
+                    if (!input) return;
+                    if (type.required) {
+                        input.checked = true;
+                        input.disabled = true;
+                    } else if (stored && stored.choices && typeof stored.choices[type.slug] === 'boolean') {
+                        input.checked = stored.choices[type.slug];
+                    } else {
+                        input.checked = false;
+                    }
+                });
+            }
+
+            function cookieGotoTab(tab) {
+                cookieBanner.setAttribute('data-page', tab);
+                cookieBanner.querySelectorAll(':scope > div[data-page]').forEach(function (el) {
+                    el.setAttribute('aria-hidden', el.getAttribute('data-page') === tab ? 'false' : 'true');
+                });
+                if (tab === 'edit') {
+                    syncCheckboxes();
+                }
+            }
+
+            function setConsent(rawChoices) {
+                var choices = {};
+                consentTypes.forEach(function (type) {
+                    choices[type.slug] = type.required ? true : Boolean(rawChoices[type.slug]);
+                });
+
+                var state = {};
+                activeSettings.forEach(function (setting) {
+                    state[setting.slug] = choices[setting.type] ? 'granted' : 'denied';
+                });
+
+                window.dataLayer = window.dataLayer || [];
+                if (typeof window.gtag === 'function') {
+                    window.gtag('consent', 'update', state);
+                } else {
+                    window.dataLayer.push(['consent', 'update', state]);
+                }
+
+                window.dataLayer.push({
+                    event: 'consent_update',
+                    consent_choices: choices,
+                    consent_state: state
+                });
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        version: CONSENT_VERSION,
+                        updatedAt: Date.now(),
+                        expiresAt: Date.now() + CONSENT_TTL_MS,
+                        choices: choices,
+                        state: state
+                    }));
+                } catch (e) {}
+
+                document.body.classList.remove('cookie-banner--open');
+                cookieGotoTab('welcome');
+            }
+
+            // Open banner automatically after 2s when no valid consent is stored
+            setTimeout(function () {
+                if (readStoredConsent() === null) {
+                    syncCheckboxes();
+                    document.body.classList.add('cookie-banner--open');
+                }
+            }, 2000);
+
+            // Accept all
+            var btnAcceptAll = cookieBanner.querySelector('.js--acceptAllCookies');
+            if (btnAcceptAll) {
+                btnAcceptAll.addEventListener('click', function () {
+                    var all = {};
+                    consentTypes.forEach(function (type) { all[type.slug] = true; });
+                    setConsent(all);
+                });
+            }
+
+            // Refuse all optional cookies (necessary stays active so choice is remembered)
+            var btnRefuse = cookieBanner.querySelector('.js--refuseCookies');
+            if (btnRefuse) {
+                btnRefuse.addEventListener('click', function () {
+                    var none = {};
+                    consentTypes.forEach(function (type) { none[type.slug] = type.required; });
+                    setConsent(none);
+                });
+            }
+
+            // Save customized preferences
+            var btnSelected = cookieBanner.querySelector('.js--acceptSelectedCookies');
+            if (btnSelected) {
+                btnSelected.addEventListener('click', function () {
+                    var selected = {};
+                    consentTypes.forEach(function (type) {
+                        var input = document.getElementById('cookie-consent-' + type.slug);
+                        selected[type.slug] = type.required ? true : Boolean(input && input.checked);
+                    });
+                    setConsent(selected);
+                });
+            }
+
+            // Tab navigation
+            var btnEdit = cookieBanner.querySelector('.js--editCookies');
+            if (btnEdit) {
+                btnEdit.addEventListener('click', function () { cookieGotoTab('edit'); });
+            }
+            var btnWelcome = cookieBanner.querySelector('.js--toWelcomeCookies');
+            if (btnWelcome) {
+                btnWelcome.addEventListener('click', function () { cookieGotoTab('welcome'); });
+            }
+
+            // Sync checkboxes whenever reopened from footer "Paramètres des cookies"
+            document.querySelectorAll('.js--open[data-open="cookie-banner"]').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    cookieGotoTab('welcome');
+                    syncCheckboxes();
+                });
+            });
+
+            syncCheckboxes();
+        })();
     </script>
 </div>
