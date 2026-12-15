@@ -1,0 +1,13 @@
+assets/static/fa/*
+.gitignore
+.git-ftp-ignore
+.git-ftp-include
+.git-ftp.log
+.gitmodules
+vendor/composer/installers
+vendor/phpmailer/phpmailer
+vendor/symfony/polyfill-ctype
+vendor/symfony/polyfill-mbstring
+vendor/symfony/polyfill-php80
+vendor/timber/timber
+vendor/twig/twig
