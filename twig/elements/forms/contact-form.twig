@@ -1,4 +1,6 @@
-<form id="{{ form_id }}" class="form ajax-form form--loaded" action="{{ theme.link }}/send_form.php" method="post">
+<form id="{{ form_id }}" class="form ajax-form form--loaded" action="{{ fn('admin_url', 'admin-ajax.php') }}" method="post">
+    <input type="hidden" name="action" value="send_contact_form">
+    {{ fn('wp_nonce_field', 'js_contact_form', 'contact_nonce', false, false)|raw }}
 
     <div class="form__field form__field--50">
         <input class="form__field__input" required autocomplete="name" placeholder=" " type="text" name="name" id="{{ form_id }}-name">
