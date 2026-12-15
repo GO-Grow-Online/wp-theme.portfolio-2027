@@ -1,11 +1,7 @@
 <head>
     <meta charset="{{ site.charset }}" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="author" href="{{ site.theme.link }}/humans.txt" />
-    <link rel="pingback" href="{{ site.pingback_url }}" />
-    <link rel="profile" href="https://gmpg.org/xfn/11" />
     
     <!-- Preload Fonts (Core Web Vitals) -->
     <link rel="preload" href="{{ theme.link }}/assets/static/fonts/urbanist.ttf" as="font" type="font/ttf" crossorigin />
@@ -21,9 +17,9 @@
 
     {{ fn('wp_head') }}
     
-    <!-- Favicon is handled in Wordpress -->
+    <!-- SEO meta tags, Open Graph, Twitter/X Cards & favicons are managed in inc/seo-meta.php -->
 
-    {% set gtm_id = "" %}
+    {% set gtm_id = "GTM-M5G7VDFD" %}
     {% if gtm_id %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ gtm_id }}"></script>

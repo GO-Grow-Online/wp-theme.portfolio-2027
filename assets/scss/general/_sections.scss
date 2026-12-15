@@ -98,7 +98,7 @@ section {
         gap: 0;
         
         &:has(.sec__col) {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 0 calc(var(--sec-sp-x) / 2);
             align-items: center;
         }

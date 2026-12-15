@@ -8,6 +8,15 @@
     interpolate-size: allow-keywords;
 }
 
+html,
+body {
+    overflow-x: clip;
+}
+
+main {
+    overflow-x: clip;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -87,7 +96,7 @@ body {
 
 // General
 .wysiwyg {
-    max-width: clamp(250px, calc(480px + 6vw), calc(100vw - var(--sec-sp-x) * 2));
+    max-width: min(100%, calc(480px + 6vw));
 
     &, & * {
         text-wrap: pretty;
@@ -146,7 +155,8 @@ body {
     gap: var(--card-spacing);
 
     position: relative;
-    overflow-x: scroll;
+    overflow-x: auto;
+    scrollbar-width: none;
 
     transition: all $slow cubic-bezier(0.65, 0, 0.35, 1);
 

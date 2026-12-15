@@ -14,7 +14,7 @@
         bottom: calc(var(--header-bottom-bar-height) + 1.75rem);
         z-index: $ui;
 
-        width: min(320px, calc(100vw - var(--sec-sp-x) * 2));
+        width: min(320px, calc(100% - var(--sec-sp-x) * 2));
         max-height: calc(100dvh - var(--header-bottom-bar-height) - 3.5rem);
         overflow-y: auto;
 
@@ -239,7 +239,7 @@ body.header__nav--open {
             transform-origin: top center;
 
             width: max-content;
-            max-width: calc(100vw - var(--sec-sp-x) * 2);
+            max-width: calc(100% - var(--sec-sp-x) * 2);
             max-height: none;
             overflow: visible;
 

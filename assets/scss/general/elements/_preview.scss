@@ -23,6 +23,7 @@
         color: $about!important;
         background-color: $white;
         margin-bottom: var(--card-spacing);
+        white-space: nowrap;
 
         & + .preview__detail {
             margin-left: .5rem;

@@ -8,14 +8,21 @@
 {% for item in b.refs %}
     {% set ref_date_iso = '' %}
     {% set ref_date_year = '' %}
-    {% if item.date is not empty %}
+    {% set ref_date_label = '' %}
+    {% if item.date is not empty and item.date not in ['19700101', '1970-01-01', '01/01/1970', '1970'] %}
         {% set ref_date_iso = (item.date|length == 8 and item.date matches '/^\\d{8}$/') ? (item.date|slice(0, 4) ~ '-' ~ item.date|slice(4, 2) ~ '-' ~ item.date|slice(6, 2)) : item.date %}
         {% set ref_date_year = ref_date_iso|slice(0, 4) %}
+        {% if ref_date_iso matches '/^\\d{4}-\\d{2}-\\d{2}$/' %}
+            {% set ref_date_format = fn('get_option', 'date_format') ?: 'd/m/Y' %}
+            {% set ref_date_label = fn('wp_date', ref_date_format, fn('strtotime', ref_date_iso ~ ' 12:00:00 UTC')) %}
+        {% else %}
+            {% set ref_date_label = ref_date_iso %}
+        {% endif %}
     {% endif %}
     <li class="references__item preview preview--reference" itemprop="itemListElement" itemscope itemtype="https://schema.org/CreativeWork" {% if item.color is not empty %}style="--item-color: {{ item.color }};"{% endif %}>
         <span class="preview__meta">
             {% if ref_date_iso is not empty %}
-                <time class="preview__date btn" datetime="{{ ref_date_iso }}" itemprop="dateCreated">{{ ref_date_year }}</time>
+                <time class="preview__date btn" datetime="{{ ref_date_iso }}" itemprop="dateCreated">{{ ref_date_label }}</time>
             {% endif %}
 
             {% if item.context is not empty %}

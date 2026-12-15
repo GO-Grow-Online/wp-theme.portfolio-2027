@@ -100,6 +100,7 @@ body:not(.wp-admin) {
             grid-column: 1 / -1;
             width: 100%;
             min-width: 0;
+            overflow-x: clip;
             color: var(--form-ink, #{$dark});
 
             // Soulignement d'état animé (focus, valid, invalid) sur tous les champs texte/select

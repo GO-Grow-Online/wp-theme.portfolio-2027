@@ -1,9 +1,10 @@
-## Team
+/* TEAM */
+Author: Julien Scheen
+Role: Développeur web freelance & fondateur de Grow Online
+Site: https://www.grow-online.be/
+Location: Malmedy, Belgique
 
-GO : Grow Online
-https://www.grow-online.be
-
-
-## Site
-
-Software: Built with [Timber](https://upstatement.com/timber/) by Upstatement
+/* SITE */
+Language: French (fr-BE)
+Standards: HTML5, CSS3, ES6+, Schema.org JSON-LD, Open Graph
+Software: WordPress, Timber (Twig), ACF Pro

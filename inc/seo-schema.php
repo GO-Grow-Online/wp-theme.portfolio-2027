@@ -4,10 +4,10 @@
  *
  * - Outputs a connected Schema.org JSON-LD @graph (WebSite, Person, ProfessionalService/Organization,
  *   ProfilePage/WebPage, BlogPosting, ItemList/CreativeWork portfolio, FAQPage, BreadcrumbList, Speakable).
- * - Outputs SEO/GEO meta tags (meta description, Open Graph, Twitter Cards, theme-color, llms.txt discovery).
  * - Exposes a dynamic /llms.txt endpoint tailored for generative search engines (GEO).
  * - Exposes structured identifiers to Timber templates for consistent HTML5 Microdata.
- * - Gracefully avoids duplicating meta/OG tags if a third-party SEO plugin (Yoast, RankMath, SEOPress, AIOSEO) is enabled later.
+ * - HTML <head> meta tags, <title>, robots, canonical, hreflang, favicons, OG & Twitter Cards are managed
+ *   in the companion file inc/seo-meta.php.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -58,7 +58,8 @@ function js_seo_clean_text( $text, $max_len = 0 ) {
  */
 function js_seo_normalize_date( $raw ) {
 	$val = trim( (string) $raw );
-	if ( $val === '' ) {
+	// Ignore empty values and Unix epoch sentinel values (e.g. ACF date picker default "19700101").
+	if ( $val === '' || in_array( $val, [ '19700101', '1970-01-01', '01/01/1970', '1970' ], true ) ) {
 		return [ 'iso' => '', 'year' => '' ];
 	}
 	if ( preg_match( '/^(\d{4})(\d{2})(\d{2})$/', $val, $m ) ) {
@@ -74,10 +75,10 @@ function js_seo_normalize_date( $raw ) {
 		return [ 'iso' => $m[1], 'year' => $m[1] ];
 	}
 	$ts = strtotime( $val );
-	if ( $ts !== false ) {
+	if ( $ts !== false && (int) gmdate( 'Y', $ts ) > 1970 ) {
 		return [ 'iso' => gmdate( 'Y-m-d', $ts ), 'year' => gmdate( 'Y', $ts ) ];
 	}
-	return [ 'iso' => $val, 'year' => '' ];
+	return [ 'iso' => '', 'year' => '' ];
 }
 
 /**
@@ -428,11 +429,25 @@ function js_seo_get_site_entities() {
 
 	$grow_online_img = ! empty( $front_blocks['grow_online_img'] ) ? $front_blocks['grow_online_img'] : null;
 
-	$site_description = sprintf(
-		/* translators: 1: freelancer name */
-		__( '%1$s, développeur web freelance en Belgique et fondateur de Grow Online. Création de sites web sur-mesure, performants et interactifs (WordPress, développement front-end, expériences créatives & SEO).', 'julienscheen' ),
-		$person_name
-	);
+	$site_description = '';
+	if ( $front_page_id > 0 ) {
+		$front_custom_desc = function_exists( 'get_field' ) ? trim( (string) get_field( 'seo_description', $front_page_id ) ) : '';
+		if ( $front_custom_desc !== '' ) {
+			$site_description = js_seo_clean_text( $front_custom_desc, 160 );
+		} else {
+			$front_post = get_post( $front_page_id );
+			if ( $front_post && ! empty( $front_post->post_excerpt ) ) {
+				$site_description = js_seo_clean_text( $front_post->post_excerpt, 160 );
+			}
+		}
+	}
+	if ( $site_description === '' ) {
+		$site_description = sprintf(
+			/* translators: 1: freelancer name */
+			__( '%1$s, développeur web freelance à Malmedy (Belgique) et fondateur de Grow Online. Création de sites web sur-mesure, rapides, interactifs et SEO.', 'julienscheen' ),
+			$person_name
+		);
+	}
 
 	$entities = [
 		'g'                => $g,
@@ -497,6 +512,10 @@ function js_seo_get_current_page_meta() {
 		$title       = $ent['site_name'] . ' — ' . $ent['tagline'];
 		$desc        = $ent['site_description'];
 		if ( $post_id > 0 ) {
+			$custom_title = function_exists( 'get_field' ) ? trim( (string) get_field( 'seo_title', $post_id ) ) : '';
+			if ( $custom_title !== '' ) {
+				$title = js_seo_clean_text( $custom_title );
+			}
 			$published = get_the_date( DATE_W3C, $post_id ) ?: '';
 			$modified  = get_the_modified_date( DATE_W3C, $post_id ) ?: '';
 		}
@@ -506,6 +525,10 @@ function js_seo_get_current_page_meta() {
 		$url       = get_permalink( $post_id ) ?: $home_url;
 		$p_title   = $post ? js_seo_clean_text( get_the_title( $post_id ) ) : $ent['site_name'];
 		$title     = $p_title . ' — ' . $ent['site_name'];
+		$custom_t  = function_exists( 'get_field' ) ? trim( (string) get_field( 'seo_title', $post_id ) ) : '';
+		if ( $custom_t !== '' ) {
+			$title = js_seo_clean_text( $custom_t );
+		}
 		$published = get_the_date( DATE_W3C, $post_id ) ?: '';
 		$modified  = get_the_modified_date( DATE_W3C, $post_id ) ?: '';
 
@@ -517,7 +540,7 @@ function js_seo_get_current_page_meta() {
 			$schema_type = 'WebPage';
 		}
 
-		// Build description from excerpt, custom field, or page text.
+		// Build description from ACF override, excerpt, or page text.
 		$custom_desc = function_exists( 'get_field' ) ? (string) get_field( 'seo_description', $post_id ) : '';
 		if ( trim( $custom_desc ) !== '' ) {
 			$desc = js_seo_clean_text( $custom_desc, 160 );
@@ -549,11 +572,26 @@ function js_seo_get_current_page_meta() {
 		$schema_type = is_author() ? 'ProfilePage' : 'CollectionPage';
 	}
 
-	// Pick best raster OG image (featured image -> block image -> Grow Online preview -> portrait -> site icon).
-	if ( $post_id > 0 && has_post_thumbnail( $post_id ) ) {
+	// Pick best OG image: ACF seo_og_image -> featured image -> theme 1200x630 JPEG cover -> block raster -> fallbacks.
+	if ( $post_id > 0 && function_exists( 'get_field' ) ) {
+		$custom_og_id = get_field( 'seo_og_image', $post_id );
+		if ( ! empty( $custom_og_id ) ) {
+			$custom_og = js_seo_image_object( $custom_og_id, '', $title );
+			if ( $custom_og && js_seo_is_raster_image_url( $custom_og['url'] ) ) {
+				$og_image = $custom_og;
+			}
+		}
+	}
+	if ( ! $og_image && $post_id > 0 && has_post_thumbnail( $post_id ) ) {
 		$thumb = js_seo_image_object( get_post_thumbnail_id( $post_id ), '', $title );
 		if ( $thumb && js_seo_is_raster_image_url( $thumb['url'] ) ) {
 			$og_image = $thumb;
+		}
+	}
+	if ( ! $og_image && function_exists( 'js_meta_get_default_og_image' ) ) {
+		$default_og = js_meta_get_default_og_image();
+		if ( ! empty( $default_og ) ) {
+			$og_image = $default_og;
 		}
 	}
 	if ( ! $og_image && $post_id > 0 ) {
@@ -595,100 +633,10 @@ function js_seo_get_current_page_meta() {
 	return $meta;
 }
 
-/**
- * Ensure <title> never renders the starter placeholder "GO_Theme".
+/*
+ * Note: <title>, robots, canonical, hreflang, Open Graph, Twitter/X Cards, favicons, and /site.webmanifest
+ * are rendered by the dedicated inc/seo-meta.php module to avoid any duplicate meta output.
  */
-function js_seo_filter_document_title_parts( $parts ) {
-	if ( js_seo_has_external_plugin() ) {
-		return $parts;
-	}
-
-	$ent = js_seo_get_site_entities();
-
-	if ( empty( $parts['site'] ) || strcasecmp( trim( $parts['site'] ), 'GO_Theme' ) === 0 ) {
-		$parts['site'] = $ent['site_name'];
-	}
-
-	if ( is_front_page() ) {
-		$parts['title']   = $ent['site_name'];
-		$parts['tagline'] = $ent['tagline'];
-		unset( $parts['site'] );
-	}
-
-	return $parts;
-}
-add_filter( 'document_title_parts', 'js_seo_filter_document_title_parts', 20 );
-
-/**
- * Output meta description, Open Graph, Twitter Cards, theme-color, and GEO llms.txt discovery link.
- */
-function js_seo_render_meta_tags() {
-	$ent  = js_seo_get_site_entities();
-	$meta = js_seo_get_current_page_meta();
-
-	echo "\n<!-- SEO / GEO Discovery -->\n";
-	echo '<meta name="theme-color" content="#1B204C" />' . "\n";
-	echo '<link rel="me" href="' . esc_url( $ent['org_url'] ) . '" />' . "\n";
-	echo '<link rel="alternate" type="text/plain" title="LLMs.txt" href="' . esc_url( $ent['home_url'] . 'llms.txt' ) . '" />' . "\n";
-
-	if ( js_seo_has_external_plugin() ) {
-		return;
-	}
-
-	if ( ! empty( $meta['description'] ) ) {
-		echo '<meta name="description" content="' . esc_attr( $meta['description'] ) . '" />' . "\n";
-	}
-	echo '<meta name="author" content="' . esc_attr( $ent['person_name'] ) . '" />' . "\n";
-
-	// Avoid indexing 404 & internal search result pages when site is public.
-	if ( ( is_404() || is_search() ) && (int) get_option( 'blog_public' ) === 1 ) {
-		echo '<meta name="robots" content="noindex, follow" />' . "\n";
-	}
-
-	// Open Graph.
-	echo '<meta property="og:locale" content="' . esc_attr( $ent['locale'] ) . '" />' . "\n";
-	echo '<meta property="og:type" content="' . esc_attr( $meta['og_type'] ) . '" />' . "\n";
-	echo '<meta property="og:site_name" content="' . esc_attr( $ent['site_name'] ) . '" />' . "\n";
-	echo '<meta property="og:title" content="' . esc_attr( $meta['title'] ) . '" />' . "\n";
-	echo '<meta property="og:description" content="' . esc_attr( $meta['description'] ) . '" />' . "\n";
-	echo '<meta property="og:url" content="' . esc_url( $meta['url'] ) . '" />' . "\n";
-
-	if ( $meta['og_type'] === 'profile' ) {
-		echo '<meta property="profile:first_name" content="' . esc_attr( $ent['given_name'] ) . '" />' . "\n";
-		echo '<meta property="profile:last_name" content="' . esc_attr( $ent['family_name'] ) . '" />' . "\n";
-	} elseif ( $meta['og_type'] === 'article' ) {
-		if ( ! empty( $meta['published'] ) ) {
-			echo '<meta property="article:published_time" content="' . esc_attr( $meta['published'] ) . '" />' . "\n";
-		}
-		if ( ! empty( $meta['modified'] ) ) {
-			echo '<meta property="article:modified_time" content="' . esc_attr( $meta['modified'] ) . '" />' . "\n";
-		}
-	}
-
-	if ( ! empty( $meta['og_image'] ) ) {
-		echo '<meta property="og:image" content="' . esc_url( $meta['og_image']['url'] ) . '" />' . "\n";
-		if ( ! empty( $meta['og_image']['width'] ) && ! empty( $meta['og_image']['height'] ) ) {
-			echo '<meta property="og:image:width" content="' . (int) $meta['og_image']['width'] . '" />' . "\n";
-			echo '<meta property="og:image:height" content="' . (int) $meta['og_image']['height'] . '" />' . "\n";
-		}
-		if ( ! empty( $meta['og_image']['caption'] ) ) {
-			echo '<meta property="og:image:alt" content="' . esc_attr( $meta['og_image']['caption'] ) . '" />' . "\n";
-		}
-	}
-
-	// Twitter / X Cards.
-	$card_type = ! empty( $meta['og_image'] ) ? 'summary_large_image' : 'summary';
-	echo '<meta name="twitter:card" content="' . esc_attr( $card_type ) . '" />' . "\n";
-	echo '<meta name="twitter:title" content="' . esc_attr( $meta['title'] ) . '" />' . "\n";
-	echo '<meta name="twitter:description" content="' . esc_attr( $meta['description'] ) . '" />' . "\n";
-	if ( ! empty( $meta['og_image'] ) ) {
-		echo '<meta name="twitter:image" content="' . esc_url( $meta['og_image']['url'] ) . '" />' . "\n";
-		if ( ! empty( $meta['og_image']['caption'] ) ) {
-			echo '<meta name="twitter:image:alt" content="' . esc_attr( $meta['og_image']['caption'] ) . '" />' . "\n";
-		}
-	}
-}
-add_action( 'wp_head', 'js_seo_render_meta_tags', 2 );
 
 /**
  * Build the connected Schema.org JSON-LD @graph for the current page.
@@ -717,14 +665,6 @@ function js_seo_build_schema_graph() {
 		'author'          => [ '@id' => $ids['person'] ],
 		'creator'         => [ '@id' => $ids['person'] ],
 		'copyrightHolder' => [ '@id' => $ids['person'] ],
-		'potentialAction' => [
-			'@type'       => 'SearchAction',
-			'target'      => [
-				'@type'       => 'EntryPoint',
-				'urlTemplate' => $home_url . '?s={search_term_string}',
-			],
-			'query-input' => 'required name=search_term_string',
-		],
 	];
 	$graph[] = $website;
 

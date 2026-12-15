@@ -13,7 +13,7 @@
     display: flex !important;
     flex-direction: column;
 
-    width: min(520px, calc(100vw - var(--sec-sp-x) * 2));
+    width: min(520px, calc(100% - var(--sec-sp-x) * 2));
     height: auto;
     padding: clamp(1.35rem, 3vw, 2rem);
 

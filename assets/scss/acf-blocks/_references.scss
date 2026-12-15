@@ -2,6 +2,8 @@
   
 
 .references {
+    overflow-x: clip;
+
     &__item {
         min-width: 80vw;
         position: relative;
@@ -29,7 +31,8 @@
 
     &__list {
         margin-left: calc(var(--sec-sp-x) * -1);
-        width: 100vw;
+        margin-right: calc(var(--sec-sp-x) * -1);
+        width: calc(100% + var(--sec-sp-x) * 2);
 
         padding-left: var(--sec-sp-x);
         padding-right: var(--sec-sp-x);

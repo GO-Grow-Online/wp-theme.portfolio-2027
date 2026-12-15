@@ -95,7 +95,7 @@
 
         &:not(:has(.content-media__media)) {
             .content-media__content {
-                width: 50%;
+                width: calc(50% - var(--fs-h2) * 0.5);
                 align-items: end;
                 display: flex;
                 flex-direction: column;
