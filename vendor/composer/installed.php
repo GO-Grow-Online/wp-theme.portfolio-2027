@@ -3,7 +3,7 @@
         'name' => 'upstatement/timber-starter-theme',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '490cb5f2b91d747ff37588c0615ddf8d60349451',
+        'reference' => '97c7d09993cac29f220bed3446cc81324d46f0ed',
         'type' => 'wordpress-theme',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -85,7 +85,7 @@
         'upstatement/timber-starter-theme' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '490cb5f2b91d747ff37588c0615ddf8d60349451',
+            'reference' => '97c7d09993cac29f220bed3446cc81324d46f0ed',
             'type' => 'wordpress-theme',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
