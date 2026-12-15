@@ -1,0 +1,30 @@
+{
+    "name": "content_media",
+    "title": "Content & Media",
+    "description": "Some content with 2 buttons. On mobile, the media always come after the text.",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "Content and media"
+    ],
+    "acf": {
+        "mode": "preview",
+        "postTypes": [
+            "page"
+        ],
+        "blockVersion": 3,
+        "renderCallback": "my_acf_block_render_callback",
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "align": false,
+        "anchor": true,
+        "alignContent": false,
+        "color": {
+            "text": false,
+            "background": true,
+            "link": false
+        },
+        "alignText": false
+    }
+}

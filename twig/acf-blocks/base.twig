@@ -1,0 +1,24 @@
+{% set bg = b_prop.backgroundColor ? " bg-" ~ b_prop.backgroundColor : "" %}
+{% set separation = b.options.separation ? " sep sep-" ~ b.options.separation : "" %}
+{% set bg_color = b.options.bg_color is not empty ? 'bg--' ~ b.options.bg_color : '' %}
+{% set text_color = b.options.text_color is not empty ? 'text--' ~ b.options.text_color : '' %}
+{% set id_html = b_prop.anchor is not empty ? ' id="' ~ b_prop.anchor ~ '"' : '' %}
+
+{% set text_color = b.options.bg_color == "dark" ? "text--white" : text_color %}
+
+<section 
+    {{ id_html }} 
+    class="
+    {{ b_prop.name|replace({'acf/': ''}) }}
+    {% if b_prop.className %} {{ b_prop.className }}{% endif %}
+    {{ bg }}
+    {{ text_color }}
+    {{ bg_color }}
+    {{ separation }}
+    "
+>
+    {% block content %} <p>Please insert content in you block.</p> {% endblock %}
+
+</section>
+
+{% set bg = null %}

@@ -1,0 +1,21 @@
+{% set media = media.media %}
+{% if media.type == 'video' %}
+
+    {% set video_args = {
+        video: media.vid,
+        class : class
+    } %}
+
+    {{ render_video(video_args) }}
+
+{% else %}   
+ 
+    {% set image_args = {
+        img: media.img,
+        figcaption: true,
+        class : class
+    } %}
+    
+    {{ render_image(image_args) }}
+
+{% endif %} 

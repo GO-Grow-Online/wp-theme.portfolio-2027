@@ -1,0 +1,30 @@
+{
+    "name": "hero_fp",
+    "title": "Front-page heading",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "heading"
+    ],
+    "acf": {
+        "mode": "preview",
+        "postTypes": [
+            "page"
+        ],
+        "blockVersion": 3,
+        "renderCallback": "my_acf_block_render_callback",
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "align": false,
+        "anchor": true,
+        "alignContent": false,
+        "color": {
+            "text": false,
+            "background": true,
+            "link": false
+        },
+        "alignText": false
+    }
+}

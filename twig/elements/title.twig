@@ -1,0 +1,22 @@
+{% set title_size = title_size is null ? 'h2' : title_size %}
+{% if title.main_title is not empty %}
+
+<{{ title_size }} class="title-anim js--anim">
+
+    {% if title.st %}
+    <span class="title__st">
+        {% if title.icon is not empty %}
+            {{ fa_icon(title.icon.id, 'lg') }}
+        {% endif %}
+        <span class="title__st-text">{{ title.st }}</span>
+    </span>
+    {% endif %}
+
+    {{ title.main_title }}
+
+</{{ title_size }}>
+
+{% endif %}
+
+{% set title = null %}
+{% set title_size = null %}

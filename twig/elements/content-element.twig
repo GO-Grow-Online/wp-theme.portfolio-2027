@@ -1,0 +1,11 @@
+{% set content = content.content %}
+
+
+{% include 'elements/title.twig' with { title : content.title } %}
+
+{% set ctn = content.ctn != "" ? content.ctn : empty %}
+<div class="wysiwyg">{{ ctn }}</div>
+
+{% include "elements/button.twig" with { btn : content.btn } %}
+
+{% set content = null %}

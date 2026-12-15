@@ -1,0 +1,66 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %}
+<div class="wrapper contact__wrapper">
+
+    <div class="contact__infos">
+        {% if b.content.content is defined %}
+            {% include 'elements/content-element.twig' with { content : b.content } %}
+        {% else %}
+            {% include 'elements/title.twig' with { title : b.title } %}
+            {% if b.content.ctn is not empty %}
+                <div class="wysiwyg">{{ b.content.ctn }}</div>
+            {% endif %}
+        {% endif %}
+
+        {% if g.phone or g.email or g.address %}
+        <div class="btn-group" itemscope itemtype="https://schema.org/Person"{% if seo.person_id %} itemid="{{ seo.person_id }}"{% endif %}>
+            {% if g.phone %}
+            <a class="contact__link" href="tel:{{ g.phone|replace({' ': ''}) }}">
+                <span class="contact__link__icon icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/phone.svg' %}</span>
+                <span class="contact__link__text">
+                    <span class="contact__link__label">{{ __('Téléphone', 'julienscheen') }}</span>
+                    <span class="contact__link__value" itemprop="telephone">{{ g.phone }}</span>
+                </span>
+            </a>
+            {% endif %}
+
+            {% if g.email %}
+            <a class="contact__link" href="mailto:{{ g.email }}">
+                <span class="contact__link__icon icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/email.svg' %}</span>
+                <span class="contact__link__text">
+                    <span class="contact__link__label">{{ __('Email', 'julienscheen') }}</span>
+                    <span class="contact__link__value" itemprop="email">{{ g.email }}</span>
+                </span>
+            </a>
+            {% endif %}
+
+            {% if g.itinirary and g.address %}
+            <a class="contact__link" href="{{ g.itinirary }}" target="_blank" rel="noopener">
+                <span class="contact__link__icon icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/address.svg' %}</span>
+                <span class="contact__link__text">
+                    <span class="contact__link__label">{{ __('Adresse', 'julienscheen') }}</span>
+                    <span class="contact__link__value" itemprop="address">{{ g.address }}</span>
+                </span>
+            </a>
+            {% elseif g.address %}
+            <span class="contact__link">
+                <span class="contact__link__icon icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/address.svg' %}</span>
+                <span class="contact__link__text">
+                    <span class="contact__link__label">{{ __('Adresse', 'julienscheen') }}</span>
+                    <span class="contact__link__value" itemprop="address">{{ g.address }}</span>
+                </span>
+            </span>
+            {% endif %}
+            <meta itemprop="name" content="{{ g.name ?: 'Julien Scheen' }}">
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="contact__form form__wrapper">
+        {% set form_id = "contact" %}
+        {% include "elements/forms/" ~ form_id ~ "-form.twig" %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<section id="{{ b_prop.anchor ?: 'accueil' }}" class="hero-fp" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person"{% if seo.person_id %} itemid="{{ seo.person_id }}"{% endif %}>
+    <h1 class="hero-fp__title hero-fp__title--mix">
+        <span itemprop="jobTitle">{{ __('Développeur freelance', 'julienscheen') }}</span>
+        Julien Scheen
+    </h1>
+    <span class="hero-fp__title hero-fp__title--dark h1" aria-hidden="true">
+        <span>{{ __('Développeur freelance', 'julienscheen') }}</span>
+        Julien Scheen
+    </span>
+    <span class="hero-fp__title hero-fp__title--security h1" aria-hidden="true">
+        <span>{{ __('Développeur freelance', 'julienscheen') }}</span>
+        Julien Scheen
+    </span>
+
+    <span class="btn btn--light btn--n-h">
+        {{ fa_icon('lightbulb') }}
+        <span class="btn__label">
+            {{ __('Le fond est interactif', 'julienscheen') }}
+        </span>
+    </span>
+
+    {% if b.links is not empty %}
+    <div class="hero-fp__actions">
+        {% for btn in b.links %}
+        {% include 'elements/button.twig' with { 
+            btn : {
+                link : btn.btn,
+                icon : btn.icon
+            } } %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <span class="hero-fp__canvas" aria-hidden="true">
+        <canvas id="c"></canvas>
+    </span>
+    <meta itemprop="name" content="{{ g.name ?: 'Julien Scheen' }}">
+    <link itemprop="url" href="{{ site.link }}">
+    {% if seo.org_id %}
+        <link itemprop="worksFor" href="{{ seo.org_id }}">
+        <link itemprop="owns" href="{{ seo.org_id }}">
+    {% endif %}
+    {% if seo.org_url %}<link itemprop="sameAs" href="{{ seo.org_url }}">{% endif %}
+</section>

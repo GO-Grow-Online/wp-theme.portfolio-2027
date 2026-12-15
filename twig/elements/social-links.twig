@@ -1,0 +1,46 @@
+{% set link = g.facebook %}
+
+{% set socials = {
+    'facebook' : {
+        'link' : g.facebook, 
+        'icon' : 'facebook'
+    },
+
+    'twitter' : {
+        'link' : g.twitter, 
+        'icon' : 'twitter'
+    },
+
+    'instagram' : {
+        'link' : g.instagram, 
+        'icon' : 'instagram'
+    },
+
+    'tiktok' : {
+        'link' : g.tik_tok, 
+        'icon' : 'tiktok'
+    },
+    
+    'linkedin' : {
+        'link' : g.linkedin, 
+        'icon' : 'linkedin'         
+    },
+
+    'pinterest' : {
+        'link' : g.pinterest, 
+        'icon' : 'pinterest'
+    },
+} %}
+
+
+<ul class="social-links">
+    {% for media in socials %}
+    {% if media.link %}
+    <li class="social-links__item">
+        <a class="social-links__link icon" aria-label="Suivez-nous sur {{ media.icon }}" target="_blank" rel="noopener me" itemprop="sameAs" href="{{ media.link }}">
+            {% include 'assets/static/svg/icons/socials/' ~ media.icon ~ '-icon.svg' %}
+        </a>
+    </li>
+    {% endif %}
+    {% endfor %}
+</ul>

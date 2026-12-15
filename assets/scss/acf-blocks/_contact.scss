@@ -1,0 +1,260 @@
+@use '../utils/_vars' as *;
+
+.contact {
+    &__wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.5rem, 5vw, 4.5rem);
+        align-items: start;
+    }
+
+    &__infos {
+        h2 {
+            margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+        }
+
+        .wysiwyg {
+            color: rgba($dark, 0.82);
+
+            p.strong {
+                color: $dark;
+                margin-bottom: 0.35rem;
+            }
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.5rem 1.35rem 0.5rem 0.5rem;
+        max-width: 100%;
+
+        background-color: $light;
+        border: 1px solid rgba($dark, 0.06);
+        border-radius: $round;
+        color: $dark;
+
+        transition:
+            transform $fast $bezier,
+            background-color $fast $bezier,
+            color $fast $bezier,
+            box-shadow $fast $bezier;
+
+        &__icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 2.75rem;
+            height: 2.75rem;
+            padding: 0.65rem;
+
+            border-radius: $round;
+            background-color: $white;
+            color: var(--sec-color, $dark);
+            box-shadow: $light-shadow;
+
+            transition: background-color $fast $bezier, color $fast $bezier, transform $fast $bezier;
+        }
+
+        &__text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            line-height: 1.25;
+        }
+
+        &__label {
+            font-size: 0.7rem;
+            font-weight: $fw-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.55;
+            transition: opacity $fast $bezier;
+        }
+
+        &__value {
+            font-size: 0.98rem;
+            font-weight: $fw-bold;
+            word-break: break-word;
+        }
+    }
+
+    a.contact__link:hover {
+        background-color: $dark;
+        color: $white;
+        transform: translateX(6px);
+        box-shadow: $shadow;
+
+        .contact__link__icon {
+            background-color: $company;
+            color: $white;
+            transform: scale(1.05);
+        }
+
+        .contact__link__label {
+            opacity: 0.72;
+        }
+    }
+
+    // Formulaire épuré sans fond (bordures basses uniquement)
+    &__form {
+        background-color: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    // Accent alignment when "Couleur d'attrait" is set to A propos (#DC2153)
+    &.text--about {
+        a.contact__link:hover .contact__link__icon {
+            background-color: $about;
+        }
+
+        --form-submit-hover: #{$about};
+    }
+
+    // Dark background variant ("Couleur de fond" = Noir)
+    &.bg--dark {
+        --form-ink: #{$white};
+        --form-ink-muted: #{rgba($white, 0.62)};
+        --form-border-idle: #{rgba($white, 0.25)};
+        --form-border-hover: #{rgba($white, 0.55)};
+        --form-accent: #{$company};
+        --form-required-color: #{$company};
+
+        .contact__infos {
+            h2 {
+                color: $white;
+            }
+
+            .wysiwyg {
+                color: rgba($white, 0.8);
+
+                p.strong {
+                    color: $white;
+                }
+            }
+        }
+
+        .contact__link {
+            background-color: rgba($white, 0.09);
+            border-color: rgba($white, 0.12);
+            color: $white;
+
+            &__icon {
+                background-color: rgba($white, 0.14);
+                color: $white;
+                box-shadow: none;
+            }
+        }
+
+        a.contact__link:hover {
+            background-color: $white;
+            color: $dark;
+
+            .contact__link__icon {
+                background-color: $company;
+                color: $white;
+            }
+        }
+
+        .form__submit {
+            background-color: $white;
+            color: $dark;
+
+            &:hover {
+                background-color: $company;
+                color: $white;
+            }
+        }
+    }
+
+    // Colored background variants (A propos / Grow online)
+    &.bg--about,
+    &.bg--company {
+        --form-ink: #{$white};
+        --form-ink-muted: #{rgba($white, 0.72)};
+        --form-border-idle: #{rgba($white, 0.35)};
+        --form-border-hover: #{rgba($white, 0.72)};
+        --form-accent: #{$white};
+        --form-required-color: #{$white};
+        --form-check-tick: #{$dark};
+
+        .contact__infos {
+            h2,
+            .wysiwyg,
+            .wysiwyg p.strong {
+                color: $white;
+            }
+        }
+
+        .contact__link {
+            background-color: rgba($white, 0.16);
+            border-color: rgba($white, 0.22);
+            color: $white;
+
+            &__icon {
+                background-color: $white;
+                color: $dark;
+            }
+        }
+
+        .form__submit {
+            background-color: $white;
+            color: $dark;
+
+            &:hover {
+                background-color: $dark;
+                color: $white;
+            }
+        }
+    }
+}
+
+@include responsive(md) {
+    .contact {
+        &__links {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+    }
+}
+
+@include responsive(lg) {
+    .contact {
+        &__wrapper {
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: clamp(3rem, 5vw, 5.5rem);
+            align-items: start;
+        }
+
+        &__infos {
+            position: sticky;
+            top: 6rem;
+        }
+
+        &__links {
+            flex-direction: column;
+        }
+
+        &.is-style-reverse {
+            .contact__infos {
+                order: 2;
+            }
+
+            .contact__form {
+                order: 1;
+            }
+        }
+    }
+}

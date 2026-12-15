@@ -1,0 +1,241 @@
+///////////////////////////////////////
+///// FOOTER - ACF REUSABLE BLOCK /////
+///////////////////////////////////////
+
+@use '../utils/_vars' as *;
+
+.footer {
+    position: relative;
+    overflow: hidden;
+    background-color: $dark;
+    background-image:
+        radial-gradient(ellipse 55% 40% at 92% 0%, rgba($company, 0.14), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 8% 100%, rgba($about, 0.12), transparent 70%);
+    color: $white;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+
+    &__top {
+        padding-top: clamp(3.5rem, 6vw, 5.5rem);
+        padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+        background: transparent;
+        color: $white;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.25rem, 4vw, 3.5rem);
+        align-items: start;
+    }
+
+    &__brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__logo {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        color: $white;
+        transition: opacity $fast $bezier;
+
+        &:hover {
+            opacity: 0.88;
+        }
+
+        &__img {
+            width: auto;
+            max-width: 220px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        &__name {
+            font-family: $font2;
+            font-size: clamp(2rem, 1.8rem + 1.5vw, 2.85rem);
+            line-height: 1;
+            color: $white;
+        }
+
+        &__role {
+            font-family: $font1;
+            font-size: 0.78rem;
+            font-weight: $fw-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: $company;
+        }
+    }
+
+    &__contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
+    }
+
+    &__contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: rgba($white, 0.82);
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: color $fast $bezier, transform $fast $bezier;
+
+        .icon {
+            width: 1.1rem;
+            height: 1.1rem;
+            color: $company;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            color: $white;
+            transform: translateX(4px);
+        }
+    }
+
+    .social-links {
+        margin-top: 1.65rem;
+
+        &__link {
+            background-color: rgba($white, 0.09);
+            color: $white;
+            border: 1px solid rgba($white, 0.12);
+
+            &:hover {
+                background-color: $company;
+                border-color: $company;
+                color: $white;
+            }
+        }
+    }
+
+    &__col {
+        &__title {
+            font-family: $font1;
+            font-size: 0.8rem;
+            font-weight: $fw-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba($white, 0.5);
+            margin: 0 0 1.25rem;
+        }
+
+        .flex-list__item {
+            color: rgba($white, 0.84);
+            font-size: 0.98rem;
+            padding: 0.2rem 0;
+
+            .icon {
+                color: rgba($company, 0.85);
+            }
+
+            &:hover {
+                color: $white;
+
+                .icon {
+                    color: $company;
+                }
+            }
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.1rem;
+
+        padding: 1.5rem var(--sec-sp-x) calc(var(--header-bottom-bar-height, 3.25rem) + 2.75rem);
+        border-top: 1px solid rgba($white, 0.1);
+        background-color: rgba(#000, 0.14);
+
+        &__copy {
+            margin: 0;
+            font-size: 0.875rem;
+            color: rgba($white, 0.62);
+        }
+
+        &__go {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background-color: transparent;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba($white, 0.72);
+            transition: color $fast $bezier, transform $fast $bezier;
+
+            &__badge {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.35rem 0.8rem;
+                border-radius: $round;
+                background-color: $white;
+                box-shadow: $light-shadow;
+                transition: transform $fast $bezier;
+
+                img {
+                    display: block;
+                    height: 1.15rem;
+                    width: auto;
+                }
+            }
+
+            &:hover {
+                color: $white;
+
+                .footer__bottom__go__badge {
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+}
+
+@include responsive(md) {
+    .footer {
+        border-top-left-radius: var(--radius-strong);
+        border-top-right-radius: var(--radius-strong);
+
+        &__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__brand {
+            grid-column: 1 / -1;
+        }
+
+        &__bottom {
+            flex-direction: row;
+            align-items: center;
+        }
+    }
+}
+
+@include responsive(lg) {
+    .footer {
+        &__grid {
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(2.5rem, 5vw, 5rem);
+        }
+
+        &__brand {
+            grid-column: auto;
+        }
+
+        &__bottom {
+            padding-bottom: calc(var(--header-bottom-bar-height, 3.25rem) + 2.25rem);
+        }
+    }
+}

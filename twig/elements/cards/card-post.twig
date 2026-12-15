@@ -1,0 +1,32 @@
+<a href="{{ item.link }}" class="card">
+    
+    <div class="card__header">
+        <div class="card__header__img">
+            {% set image_args = {
+                img: item.thumb,
+                figcaption: 0,
+                format: "test",
+                seamless: true
+            } %}
+            
+            {{ render_image(image_args) }}
+        </div>
+    </div>
+    <div class="card__body">
+        {% if item.date %}<p>{{ item.date }}</p>{% endif %}
+        <h3>{{ item.title }}</h3>
+        
+        {% set short_desc = item.post_excerpt %}
+        {% if short_desc %}
+        <p>{{ short_desc }}</p>
+        {% endif %}
+        
+        <span>
+            <span class="icon">{% include 'assets/static/svg/icons/card-more-info.svg' %}</span>
+            {{ __('En savoir plus', "Non-editable strings") }}
+        </span>
+    </div>
+</a>
+
+
+

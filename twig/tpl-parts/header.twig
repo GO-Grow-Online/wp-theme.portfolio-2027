@@ -1,0 +1,44 @@
+{# This template is used as an ACF-block #}
+<header class="header" itemscope itemtype="https://schema.org/WPHeader">
+	<nav class="header__nav" id="main-nav" role="navigation" aria-label="{{ __('Navigation principale', 'julienscheen') }}" itemscope itemtype="https://schema.org/SiteNavigationElement">
+		<ul role="menu">
+			{% for item in menu.items %}
+				<li role="menuitem"
+				{% if p.id == item.id %} aria-current="page" {% endif %}
+				{% if item.children %} aria-haspopup="true" aria-expanded="false" {% endif %}>
+					<a class="{{ item.classes|join(' ') }}" href="{{ item.link }}" itemprop="url">
+						<span itemprop="name">{{ item.title }}</span>
+						{% if item.children %}
+							<span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/menu/dropdown-menu-arrow.svg' %}</span>
+						{% endif %}
+					</a>
+					{% if item.children %}
+						<ul class="header__nav__dropdown" role="menu">
+							{% for child in item.children %}
+								<li role="menuitem">
+									<a href="{{ child.link }}" itemprop="url"><span itemprop="name">{{ child.title }}</span></a>
+								</li>
+							{% endfor %}
+						</ul>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	</nav>
+
+	<div class="header__bottom-bar">
+		<button type="button" class="btn btn-menu js--toggle" data-toggle="header__nav" aria-controls="main-nav" aria-expanded="false" aria-label="{{ __('Ouvrir/fermer le menu', 'Non-editable strings') }}">
+			<span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/menu/open-menu.svg' %}</span>
+			<span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/menu/close-menu.svg' %}</span>
+		</button>
+
+		{% if g.bottom_nav_link.title and g.bottom_nav_link_icon %}
+		{% set wa_phone = g.phone|replace({' ': '', '+': '', '-': '', '.': ''}) %}
+		{% set wa_url = g.bottom_nav_link.url|replace({'[phone]': wa_phone}) %}
+		<a class="header__bottom-bar__whatsapp" aria-label="{{ g.bottom_nav_link.title }}" href="{{ wa_url }}" target="_blank" rel="noopener">
+			<span class="icon" aria-hidden="true">{{ get_svg(g.bottom_nav_link_icon) }}</span>
+			<span class="header__bottom-bar__whatsapp__label">{{ g.bottom_nav_link.title }}</span>
+		</a>
+		{% endif %}
+	</div>
+</header>

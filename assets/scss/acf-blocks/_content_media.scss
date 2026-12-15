@@ -1,0 +1,125 @@
+@use '../utils/_vars' as *; 
+
+.content-media {
+
+    position: relative;
+
+    &:has(.content-media__media) {
+        
+        padding-bottom: 0;
+
+        .content-media__media {
+            clip-path: polygon(-3rem 0, calc(100% + 3rem) 0, calc(100% + 3rem) 100%, -3rem 100%);
+
+            width: 85%;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    .btn {
+        position: absolute;
+        bottom: 0;
+        right: var(--sec-sp-x);
+        translate: 0% 50%;
+        z-index: $content;
+    }
+}
+
+.hero-fp + .content-media {
+    padding-top: calc(var(--sec-sp-y) * .5);
+}
+
+@include responsive(md) {
+    .content-media {
+        &:not(:has(.content-media__media)) {
+            .content-media__content {
+                position: relative;
+                padding: calc(var(--sec-sp-x) * .5);
+                background-color: $light;
+                border-radius: var(--radius-strong);
+
+                &:has(h2 > span) {
+                    // padding-top: var(--card-spacing);
+                    
+                    h2 > span {
+                        // margin-left: calc(var(--sec-sp-x) * -.5 + var(--card-spacing));
+
+                        .icon {
+                            padding: calc(var(--icon-size-lg) * .15);
+                            background-color: $white;
+                            border-radius: $round;
+                        }
+                    }
+                }
+                
+                .btn {
+                    right: inherit;
+                    left: calc(var(--sec-sp-x) * .5);
+                }
+            }
+        }
+    }
+}
+
+@include responsive(lg) {
+    .content-media {
+
+        &__content {
+            background-color: transparent!important;
+            padding: 0!important;
+
+            &:has(h2 > span) {                    
+                h2 > span {
+                    .icon {
+                        background-color: $light!important;
+                    }
+                }
+            }
+        }
+
+        &:has(.content-media__media) {
+            .content-media__content {
+                padding-bottom: calc(var(--fs-h2) + var(--sec-sp-x) * .5)!important;
+
+                .btn {
+                    margin-right: var(--card-spacing);
+                }
+            }
+
+            .content-media__media {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        &:not(:has(.content-media__media)) {
+            .content-media__content {
+                width: 50%;
+                align-items: end;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: calc(var(--card-spacing) * 2);
+                
+                h2 {
+                    margin: 0;
+                }
+
+                .wysiwyg {
+                    position: absolute;
+                    width: 100%;
+                    left: calc(100% + var(--fs-h2));
+                    bottom: 0;
+                }
+
+                .btn {
+                    position: absolute;
+                    left: 0;
+                    bottom: calc(var(--sec-sp-y) * -1);
+                }
+
+            }
+        }
+    }
+}

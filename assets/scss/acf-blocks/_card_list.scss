@@ -1,0 +1,12 @@
+@use '../utils/_vars' as *; 
+  
+
+.card-list {
+    
+}
+
+@include responsive(lg) {
+    .card-list {
+        
+    }
+}

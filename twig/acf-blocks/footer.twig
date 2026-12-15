@@ -1,0 +1,95 @@
+{# This template is used as an ACF-block #}
+<section class="footer__top">
+    <div class="wrapper footer__grid">
+        <div class="footer__brand" itemscope itemtype="https://schema.org/Person"{% if seo.person_id %} itemid="{{ seo.person_id }}"{% endif %}>
+            {% set logo = g.logo_min %}
+            <a href="{{ site.link }}" class="footer__logo" itemprop="url">
+                {% if logo is not empty and logo.url is not empty %}
+                    <img class="footer__logo__img" src="{{ logo.url }}" width="200" height="40" alt="{{ __('Logo de', 'Non-editable strings') }} {{ g.name }}" itemprop="image">
+                    <meta itemprop="name" content="{{ g.name ?: 'Julien Scheen' }}">
+                {% else %}
+                    <span class="footer__logo__name" itemprop="name">{{ g.name ?: 'Julien Scheen' }}</span>
+                    <span class="footer__logo__role" itemprop="jobTitle">{{ __('Développeur freelance', 'julienscheen') }}</span>
+                {% endif %}
+            </a>
+
+            {% if g.phone or g.email %}
+            <div class="footer__contacts">
+                {% if g.email %}
+                <a class="footer__contact-link" href="mailto:{{ g.email }}">
+                    <span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/email.svg' %}</span>
+                    <span itemprop="email">{{ g.email }}</span>
+                </a>
+                {% endif %}
+                {% if g.phone %}
+                <a class="footer__contact-link" href="tel:{{ g.phone|replace({' ': ''}) }}">
+                    <span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/contact/phone.svg' %}</span>
+                    <span itemprop="telephone">{{ g.phone }}</span>
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% include 'elements/social-links.twig' %}
+            {% if seo.org_id %}
+                <link itemprop="worksFor" href="{{ seo.org_id }}">
+                <link itemprop="owns" href="{{ seo.org_id }}">
+            {% endif %}
+        </div>
+
+        {% if b.link_list.title %}
+        {% set links = b.link_list.links %}
+        <div class="footer__col">
+            <h2 class="footer__col__title">{{ b.link_list.title }}</h2>
+            {% if links %}
+            <ul class="flex-list flex-list--column">
+                {% for item in links %}
+                {% set link = item.link %}
+                {% if link.url %}
+                <li>
+                    <a class="flex-list__item" {% if link.target %}target="{{ link.target }}" rel="noopener"{% endif %} href="{{ link.url }}">
+                        <span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/generic-link-icon.svg' %}</span>
+                        <span>{{ link.title }}</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="footer__col">
+            <h2 class="footer__col__title">{{ __('Liens légaux', 'Non-editable strings') }}</h2>
+            <ul class="flex-list flex-list--column">
+
+                {% set links = {
+                    legal_notice : g.legal_notice_link,
+                    privacy_policy : g.privacy_policy_link,
+                    cdv : g.cdv_link,
+                } %}
+
+                {% for link in links %}
+                {% if link is not empty and link.url is not empty %}
+                <li>
+                    <a class="flex-list__item" {% if link.target %}target="{{ link.target }}" rel="noopener"{% endif %} href="{{ link.url }}">
+                        <span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/generic-link-icon.svg' %}</span>
+                        <span>{{ link.title }}</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if g.cookies_banner.footer_link_text %}
+                <li>
+                    <button type="button" class="flex-list__item js--open" data-open="cookie-banner">
+                        <span class="icon" aria-hidden="true">{% include 'assets/static/svg/icons/settings.svg' %}</span>
+                        <span>{{ g.cookies_banner.footer_link_text }}</span>
+                    </button>
+                </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</section>

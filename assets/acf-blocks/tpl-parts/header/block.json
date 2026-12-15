@@ -1,0 +1,35 @@
+{
+    "name": "header",
+    "title": "Header",
+    "description": "This block is programmatically called into tempaltes and appears at the end of each pages.",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "header"
+    ],
+    "acf": {
+        "mode": "preview",
+        "postTypes": [],
+        "blockVersion": 3,
+        "renderCallback": "my_acf_block_render_callback",
+        "hideFieldsInSidebar": true
+    },
+    "styles": [
+        {
+            "name": "default",
+            "label": "Default",
+            "isDefault": true
+        }
+    ],
+    "supports": {
+        "align": false,
+        "anchor": false,
+        "alignContent": false,
+        "color": {
+            "text": false,
+            "background": false,
+            "link": false
+        },
+        "alignText": false
+    }
+}

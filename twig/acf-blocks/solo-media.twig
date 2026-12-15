@@ -1,0 +1,11 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %}
+
+<div class="wrapper">
+    {% include 'elements/media.twig' with { media : b.media } %}
+</div>
+
+{% set bg = null %}
+
+{% endblock %}

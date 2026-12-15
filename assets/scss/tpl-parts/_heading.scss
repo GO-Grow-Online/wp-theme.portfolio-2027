@@ -1,0 +1,14 @@
+///////////////////
+///// HEADING /////
+///////////////////
+
+@use '../utils/_vars' as *; 
+
+.heading {
+    
+}
+
+@media (min-width: $bp-lg) {
+    .heading {
+    }
+}

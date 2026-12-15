@@ -1,0 +1,202 @@
+////////////////
+///// TYPE /////
+////////////////
+
+@use '../utils/_vars' as *; 
+
+@font-face {
+    font-family: 'Urbanist';
+    src: url($theme-path + '/assets/static/fonts/urbanist.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vampiro';
+    src: url($theme-path + '/assets/static/fonts/vampiro.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+$font1 : 'Urbanist', sans-serif;
+$font2 : 'Vampiro', cursive, display, sans-serif;
+
+body {
+    font-size: var(--fs-base);
+    line-height: var(--f-line-height);
+
+    font-family: $font1;
+    color: $text-color;
+    
+    font-synthesis: none !important;
+}
+
+h1, .h1, h2, .h2, h3, .h3 {
+
+    line-height: 1.1;
+    font-family: $font2;
+    color: $dark;
+
+    &:first-child {
+        margin-top: 0;
+    }
+
+    & > b {
+        color: var(--sec-color, currentColor);
+    }
+
+    & > span:not(.icon):not(.title-word) {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        line-height: 1;
+
+        font-size: var(--fs-base);
+        font-family: $font1;
+        font-weight: $fw-bold + 100;
+        text-transform: uppercase;
+
+        color: var(--sec-color, currentColor);
+
+        .icon {
+            margin: 0;
+        }
+    }
+
+    .title__st-text {
+        display: inline;
+    }
+}
+
+h1, .h1 { 
+    font-size: var(--fs-h1); 
+    line-height: .85;
+
+    & > span:not(.icon):not(.title-word) { margin-bottom: 1rem; }
+}
+
+h3, .h3 {
+    font-family: $font1;
+}
+
+h1 > .icon, 
+.h1 > .icon,
+ h2 > .icon, 
+.h2 > .icon,
+ h3 > .icon, 
+.h3 > .icon,
+.wysiwyg .icon
+{
+    box-sizing: content-box;
+    border-radius: $round;
+    padding: .25em;
+    vertical-align: -.125em;
+    width: 1em;
+    height: 1em;
+    color: var(--sec-color, currentColor);
+
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    margin: 0;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        display: block;
+        border-radius: $round;
+        
+        background-color: var(--sec-color, currentColor);
+        opacity: .1;
+    }
+}
+
+@for $i from 2 through 4 {
+    h#{$i}, .h#{$i} { 
+        font-size: var(--fs-h#{$i}); 
+        margin-bottom: var(--fs-h#{$i}); 
+        & > span:not(.icon):not(.title-word) { margin-bottom: var(--fs-h#{$i}); }
+        
+        & > .icon {
+            padding: calc(var(--fs-h#{$i}) * .25);
+            vertical-align: calc(var(--fs-h#{$i}) * -0.125);
+            width: calc(var(--fs-h#{$i}) * .6);
+            height: calc(var(--fs-h#{$i}) * .6);
+        }
+    }
+}
+
+////////////////////////////////////
+///// ON-SCROLL TITLE ANIMATION ////
+////////////////////////////////////
+
+body:not(.wp-admin) {
+    .title-anim {
+        $word-stagger: 65ms;
+        $word-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        $bounce-ease: cubic-bezier(0.34, 1.65, 0.64, 1);
+
+        .title-word {
+            display: inline-block;
+            vertical-align: baseline;
+            color: inherit;
+            transform: translate3d(0, 0, 0);
+            clip-path: inset(-0.32em -0.35em -0.28em -0.3em);
+            will-change: transform, clip-path;
+            transition:
+                transform 0.72s $word-ease calc(var(--anim-i, 0) * #{$word-stagger}),
+                clip-path 0.72s $word-ease calc(var(--anim-i, 0) * #{$word-stagger});
+        }
+
+        // Les parties colorées ne prennent leur teinte --sec-color qu'une fois .js--anim retiré
+        & > b,
+        & > strong {
+            color: var(--sec-color, currentColor);
+            transition: color 0.75s $word-ease calc(var(--anim-i, 0) * #{$word-stagger} + 260ms);
+        }
+
+        & > .title__st {
+            color: var(--sec-color, currentColor);
+            transition: color 0.75s $word-ease calc(var(--anim-i, 0) * #{$word-stagger} + 220ms);
+        }
+
+        // Icônes dans les titres : apparition combinée scale + rotate avec rebond (bounce)
+        .icon {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+            transform-origin: center center;
+            will-change: transform, opacity;
+            transition:
+                transform 0.78s $bounce-ease calc(var(--anim-i, 0) * #{$word-stagger} + 60ms),
+                opacity 0.35s ease calc(var(--anim-i, 0) * #{$word-stagger} + 60ms),
+                color 0.65s $word-ease calc(var(--anim-i, 0) * #{$word-stagger} + 180ms);
+        }
+
+        &.js--anim {
+            &:not(.title-anim--ready) {
+                opacity: 0;
+            }
+
+            .title-word {
+                transform: translate3d(0, 108%, 0);
+                clip-path: inset(0 -0.35em 100% -0.3em);
+            }
+
+            & > b,
+            & > strong,
+            & > .title__st {
+                color: inherit;
+            }
+
+            .icon {
+                transform: scale(0) rotate(-35deg);
+                opacity: 0;
+            }
+        }
+    }
+}

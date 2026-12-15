@@ -1,0 +1,121 @@
+////////////////////
+///// SECTIONS /////
+////////////////////
+
+@use '../utils/_vars' as *; 
+
+section {
+    padding: var(--sec-sp-y) var(--sec-sp-x);
+
+    color: $dark;
+    --sec-color: #{$dark};
+
+    &:has(.sec__col) {
+        display: grid;
+        gap: var(--sec-sp-y);
+    }
+
+    @each $name, $color in $text-colors {
+        &.text--#{$name} {
+            --sec-color: #{$color};
+        }
+    }
+
+    @each $name, $color in $bg-colors {
+        &.bg--#{$name} {
+            background-color: $color;
+        }
+    }
+
+    [class^="sec--"],
+    [class^="text--"] {
+        color: var(--sec-color);
+    }
+
+    &.bg--dark > * {
+        color: $white;
+    }
+
+    &.sep {
+        --sep-color: #{rgba($dark, 0.075)};
+        --sep-size: clamp(5rem, 22%, 12rem);
+
+        background-repeat: no-repeat;
+
+        &.bg--dark {
+            --sep-color: #{rgba($white, 0.07)};
+        }
+
+        &.bg--about,
+        &.bg--company {
+            --sep-color: #{rgba($dark, 0.1)};
+        }
+
+        &-top {
+            background-image: linear-gradient(
+                to bottom,
+                var(--sep-color) 0%,
+                color-mix(in srgb, var(--sep-color) 35%, transparent) 45%,
+                transparent 100%
+            );
+            background-position: top center;
+            background-size: 100% var(--sep-size);
+        }
+
+        &-bottom {
+            background-image: linear-gradient(
+                to top,
+                var(--sep-color) 0%,
+                color-mix(in srgb, var(--sep-color) 35%, transparent) 45%,
+                transparent 100%
+            );
+            background-position: bottom center;
+            background-size: 100% var(--sep-size);
+        }
+
+        &-both {
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    var(--sep-color) 0%,
+                    color-mix(in srgb, var(--sep-color) 35%, transparent) 45%,
+                    transparent 100%
+                ),
+                linear-gradient(
+                    to top,
+                    var(--sep-color) 0%,
+                    color-mix(in srgb, var(--sep-color) 35%, transparent) 45%,
+                    transparent 100%
+                );
+            background-position: top center, bottom center;
+            background-size: 100% var(--sep-size), 100% var(--sep-size);
+        }
+    }
+}
+
+@media (min-width: $bp-lg) {
+    section {
+        gap: 0;
+        
+        &:has(.sec__col) {
+            grid-template-columns: 1fr 1fr;
+            gap: 0 calc(var(--sec-sp-x) / 2);
+            align-items: center;
+        }
+
+        .sec__col {
+            &--right, .wrapper__col--left {
+                margin-bottom: 0;
+            }
+        }
+    } 
+
+    section {
+        &:has(.sec__col) {
+            .sec__col {
+                &--left { grid-column: 1 / 2; }
+                &--right { grid-column: 2 / 3; }
+            }
+        }
+    }    
+}

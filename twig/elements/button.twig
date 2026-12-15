@@ -1,0 +1,35 @@
+
+{% set is_fake = is_fake is not empty ? is_fake : false %}
+
+{% if btn.link.url is not empty or is_fake == true %}
+
+{% set html_el = is_fake ? 'span' : 'a' %}
+
+<{{ html_el }}
+    {% if is_fake == false %} href="{{ btn.link.url }}" target="{{ btn.target }}" {% endif %}
+    class="btn {{ btn_classes }}"
+    >
+
+    {% if btn.icon is not empty %}
+        {{ fa_icon(btn.icon.id) }}
+    {% endif %}
+
+    <span class="btn__label">{{ btn.link.title }}</span>
+
+    {% if btn.img is not empty %}
+        {% set image_args = {
+            img: btn.img,
+            figcaption: true,
+            sizes : [45, 45],
+            class: "btn__img",
+            seamless : true
+        } %}
+        {{ render_image(image_args) }}
+    {% endif %}
+
+</{{ html_el }}>
+
+{% endif %}
+
+{% set btn =  null %}
+{% set classes = null %}

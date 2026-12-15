@@ -1,0 +1,16 @@
+{% extends "base.twig" %}
+
+
+{% block content %}
+
+<article itemscope itemtype="https://schema.org/BlogPosting"{% if seo.current_url %} itemid="{{ seo.current_url }}#article"{% endif %}>
+    <div itemprop="articleBody">
+        {{ p.content }}
+    </div>
+    <meta itemprop="headline" content="{{ p.title|e('html_attr') }}">
+    <meta itemprop="datePublished" content="{{ p.date('c') }}">
+    <meta itemprop="dateModified" content="{{ p.modified_date('c') }}">
+    {% if seo.person_id %}<link itemprop="author" href="{{ seo.person_id }}">{% endif %}
+</article>
+
+{% endblock %}

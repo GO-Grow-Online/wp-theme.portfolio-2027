@@ -1,0 +1,51 @@
+{% extends "base.twig" %}
+
+
+{% block content %}
+
+<section class="archive">
+    <div class="wrapper">
+
+        <form class="archive__form" id="archive-form" data-post-type="reference" data-parent-term="{{ p.id }}" action="" method="get">
+            <fieldset class="tax-filters">
+                
+                <legend class="sr-only">{{ __('Filtrer nos références', 'Non-editable strings') }}</legend>
+                <span class="tax-filters__icon icon">{% include "assets/static/svg/icons/generic-link-icon.svg" %}</span>
+
+                <ul class="tax-filters__list flex-list" role="list">
+                    
+                    {% for taxonomy in filters %}
+                    <li class="tax-filters__list__item flex-list__item form__field">
+                        
+                        <label for="filter_{{ taxonomy.slug }}" class="form__field__label">{{ taxonomy.label }}</label>
+                        <select name="filter_{{ taxonomy.slug }}" id="filter_{{ taxonomy.slug }}" class="form__field__input">
+                            
+                            <option value="all">{{ __("Tous/toutes", "Non-editable strings") }}</option>
+                        
+                            {% for term in taxonomy.terms %}
+                            <option value="{{ term.slug }}">{{ term.title }}</option>
+                            {% endfor %}
+
+                        </select>
+                        <span class="icon">{% include "assets/static/svg/icons/generic-link-icon.svg" %}</span>
+                    </li>
+                    {% endfor %}
+                    
+                </ul>
+            </fieldset>
+        </form>
+
+        <div class="archive__results">    
+            <ul class="col-list col-list--3col">
+                {% for item in archive %}
+                <li class="col-list__item">
+                    {% include 'elements/cards/card-' ~ p.post_type ~ '.twig' %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

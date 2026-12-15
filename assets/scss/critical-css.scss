@@ -1,0 +1,11 @@
+// Critical css : loaded before any other styles
+
+@forward 'utils/_css-vars';  
+
+@forward 'utils/reset';  
+
+@forward 'tpl-parts/_header'; 
+@forward 'tpl-parts/_heading';  
+
+@forward 'general/_type';
+@forward 'general/elements/_cookies-banner';

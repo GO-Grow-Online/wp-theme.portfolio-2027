@@ -1,0 +1,48 @@
+<!doctype html>
+<!--[if lt IE 9]><html class="no-js no-svg ie lt-ie9 lt-ie8 lt-ie7" {{ site.language_attributes }}> <![endif]-->
+<!--[if IE 9]><html class="no-js no-svg ie ie9 lt-ie9 lt-ie8" {{ site.language_attributes }}> <![endif]-->
+<!--[if gt IE 9]><!--><html class="no-js no-svg" {{ site.language_attributes }}> <!--<![endif]-->
+
+	{% include 'tpl-parts/head.twig' %}
+
+	<body class="{{ body_class }}" data-template="base.twig" itemscope itemtype="https://schema.org/{{ seo.page_schema_type|default('WebPage') }}"{% if seo.webpage_id %} itemid="{{ seo.webpage_id }}"{% endif %}>
+
+		{% include "tpl-parts/header.twig" %}
+
+		{# Don't display cookie banner when site is not indexed #}
+		{% if fn('get_option', 'blog_public') == 1 %}
+			{% include "elements/cookie-banner.twig" %}
+		{% endif %}
+
+		<main itemprop="mainContentOfPage">
+			{% block content %}
+			<section class="card_list {{ b_prop.className }} {{ bg }} {{ separation }}">
+				<div class="wrapper">
+					{{ p.content }}
+				</div>
+			</section>
+			{% endblock %}
+		</main>
+
+		<footer class="footer" itemscope itemtype="https://schema.org/WPFooter">
+			{{ fn('render_gutenberg_block', 269) }}
+			<div class="wrapper footer__bottom">
+				<p class="footer__bottom__copy">© {{ "now"|date('Y') }} {{ g.name }} — {{ __('Tous droits réservés', 'Non-editable strings') }}</p>
+				<a href="{{ seo.org_url|default('https://www.grow-online.be/') }}" class="footer__bottom__go" target="_blank" rel="noopener me" itemscope itemtype="https://schema.org/Organization"{% if seo.org_id %} itemid="{{ seo.org_id }}"{% endif %}>
+					<span>{{ __('Réalisé par', 'Non-editable strings') }}</span>
+					<span class="footer__bottom__go__badge">
+						<img src="{{ theme.link }}/assets/static/svg/grow-online-logo.svg" width="110" height="23" alt="{{ seo.org_name|default('Grow Online') }}" itemprop="logo">
+					</span>
+					<meta itemprop="name" content="{{ seo.org_name|default('Grow Online') }}">
+					<link itemprop="url" href="{{ seo.org_url|default('https://www.grow-online.be/') }}">
+					{% if seo.person_id %}<link itemprop="founder" href="{{ seo.person_id }}">{% endif %}
+				</a>
+			</div>
+		</footer>
+		
+		<script defer src="{{ theme.link }}/assets/js/api/splide.js"></script>
+
+		{{ function('wp_footer') }}
+
+	</body>
+</html>

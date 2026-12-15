@@ -1,0 +1,64 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %} 
+<div class="wrapper">
+
+    {% include 'elements/title.twig' with { title : b.title } %}
+
+    {% if b.card_rep %}
+
+    {% set col_num = b.col_num ? b.col_num : "3" %}
+
+    {% if b.slider != 'none' %}
+
+    {# If slider is nobile or tablet only, defa ult .list classes are needed for resolutions that do not activate the slider #}
+    {% set has_list = b.slider != 'mobile' or b.slider != 'tablet' %}
+
+    <div class="splide splide--{{ b.slider }}">
+        <div class="splide__track">
+            {% set col_num = b.col_num ? b.col_num : "3" %}
+            <ul class="splide__list {% if has_list %}col-list col-list--{{ col_num }}col{% endif %}" aria-label="{{ b.title.main_title }}">
+            {% for card in b.card_rep %}
+                <li class="splide__slide {% if has_list %}col-list__item{% endif %}">
+                    <div class="card card__body">
+                        {% set icon = card.icon %}
+                        
+                        {% if card.icon.mime_type == "image/svg+xml" %}  
+                            <div class="icon">{{ get_svg(icon) }}</div>
+                        {% endif %}
+
+                        <h3>{{ card.title }}</h3>
+                        <p>{{ card.content }}</p>
+
+                    </div>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    {% else %}
+
+        <ul class="col-list col-list--{{ col_num }}col">
+        {% for card in b.card_rep %}
+            <li class="col-list__item">
+                <div class="card card__body">
+
+                    {% set icon = card.icon %}
+                    {% if card.icon.mime_type == "image/svg+xml" %}  
+                        <div class="icon">{{ get_svg(icon) }}</div>
+                    {% endif %}
+
+                    <h3>{{ card.title }}</h3>
+                    <p>{{ card.content }}</p>
+
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+
+    {% endif %}
+
+    {% endif %}
+</div>
+{% endblock %}

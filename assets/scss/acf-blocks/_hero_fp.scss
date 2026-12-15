@@ -1,0 +1,134 @@
+@use '../utils/_vars' as *; 
+  
+$top-dist : 20%;
+
+.hero-fp {
+    position: relative;
+    overflow: hidden;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    height: 70dvh;
+
+    &__title {
+        height: calc(var(--fs-h1) * 2);
+        max-width: 800px;
+
+        position: absolute;
+        top: $top-dist;
+        left: 50%;
+        translate: -50% 0%;
+        width: 100%;
+
+        pointer-events: none;
+        text-align: center;
+
+        & > span {
+            justify-content: center;
+        }
+
+        user-select: none;
+
+        // Add padding for security triggering
+        border-radius: $round;
+        
+        &--mix {
+           color: $white;
+           mix-blend-mode: overlay;
+           z-index: 3;
+        }
+    
+        &--dark {
+            z-index: 1;
+        }
+
+        &--security {
+           z-index: 4;
+           transition-delay: 3s;
+
+           &::after {
+                content: "";
+                display: block;
+                position: absolute;
+                left: -25%;
+                top: -25%;
+                width: 150%;
+                height: 150%;
+                border-radius: 100%;
+                background-color: $white;
+                filter: blur(15rem);
+                z-index: -1;
+           }
+        }
+    }
+
+
+    & > .btn {
+        position: absolute;
+        z-index: $ui;
+        top: calc($top-dist + var(--card-spacing) + var(--fs-h1) * 2);
+    }
+
+    &__canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        display: block;
+        contain: strict;
+        z-index: 2;
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+    }
+
+    &__actions {
+        position: absolute;
+        bottom: 0;
+    }
+
+    
+    &::after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 20%;
+        background-image: linear-gradient(to top, #00000012, #00000000);
+    }
+    
+}
+
+// Fondu d'apparition : classe ajoutée par app.js une fois la simulation lancée
+.hero-fp {
+    &--ready {
+
+        .hero-fp__canvas canvas {
+            opacity: 1;
+        }
+
+        .hero-fp__title--security {
+            opacity: .9;
+            transition: all 3s $bezier;
+            transition-delay: 3s;
+        }
+    }
+
+    &--interacted {
+        .hero-fp__title--security {
+            opacity: 0;
+            transition-delay: 0s;
+        }
+    }
+}

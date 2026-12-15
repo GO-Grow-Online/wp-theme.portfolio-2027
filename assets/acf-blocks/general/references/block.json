@@ -1,0 +1,27 @@
+{
+    "name": "references",
+    "title": "References",
+    "description": "A list of references.",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "References"
+    ],
+    "acf": {
+        "mode": "preview",
+        "blockVersion": 3,
+        "renderCallback": "my_acf_block_render_callback",
+        "hideFieldsInSidebar": true
+    },
+    "supports": {
+        "align": false,
+        "anchor": true,
+        "alignContent": false,
+        "color": {
+            "text": false,
+            "background": true,
+            "link": false
+        },
+        "alignText": false
+    }
+}

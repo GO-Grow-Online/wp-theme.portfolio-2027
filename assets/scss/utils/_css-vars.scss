@@ -1,0 +1,132 @@
+// css-vars.scss
+
+@use '_vars' as *; 
+
+:root {
+    // Section spacings
+    --sec-sp-y: 4rem;
+    --sec-sp-x: 1.5rem;
+
+    // Header & floating bottom bar
+    --header-height: 0px;
+    --header-bottom-bar-height: 3.25rem;
+    --header-b-nav-height: 5.25rem;
+    
+    // Fonts
+    --f-line-height : 1.7;
+    --fs-base : 14px;
+    --fs-strong : 16px;
+  
+    // Échelle typographique fluide (x2) (clamp: min, valeur fluide responsive, max)
+    --fs-h4 : clamp(1.85rem, 1.5rem + 1vw, 2.75rem);
+    --fs-h3 : clamp(1rem, 1rem + 1.8vw, 3.5rem);
+    --fs-h2 : clamp(2rem, 1.75rem + 3.2vw, 5rem);
+    --fs-h1 : clamp(3.8rem, 4rem + 7.5vw, 10rem);
+  
+    // Icon sizes
+    --icon-size : 1.25rem;
+    --icon-size-lg : 3rem;
+  
+    // Cards
+    --card-spacing : #{var(--sec-sp-x)};
+  
+    // vid-wrap
+    --video-spacing : #{var(--card-spacing)};
+  
+    // Lists
+    --list-gap : #{var(--sec-sp-x)};
+  
+    // Form
+    --form-input-x-padding : 0.5rem;
+    --form-input-y-padding : 1rem;
+  
+    // Sliders
+    --slider-arrow-width : 2rem;
+    --slider-arrow-height : 2rem;
+
+    --slider-pagination-height : 1rem;
+    --slider-pagination-width : 1rem;
+
+  
+    // General border radius
+    --radius : 2rem;
+    --radius-strong : 4rem;
+
+    // Media renderer
+    --go-media-primary : #{$dark};
+    --go-media-secondary : #{$dark};
+	--go-media-caption-color : #{$text-color};
+    --go-media-play-bg : #{$dark};
+    --go-media-play-color: #{$white};
+
+    --go-media-sp : var(--card-spacing);
+	--go-media-radius : var(--radius);
+	--go-media-caption-bg : #{$white};
+	--go-media-shadow : #{$shadow};
+
+    // Media renderer - video controls
+    --go-media-tr-easing : $bezier;
+    --go-media-tr-duration : $fast;
+    --go-media-controls-radius : #{var(--radius)};
+    // --go-media-loading-icon : '../static/svg/icons/loading.svg';
+    --go-media-loading-bg : #0000003f;
+    --go-media-progress-bg : #00000007;
+    --go-media-progress-color : $dark;
+    --go-media-progress-loading : loading 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+	--go-media-vid-loading : loading 0.8s steps(8) infinite;
+}
+  
+@include responsive(md) {
+    :root {
+        // Section spacings
+        --sec-sp-y: 5rem;
+        --sec-sp-x: 15vw;
+
+        // Fonts
+        --fs-base : 15px;
+        --fs-strong : 20px;
+
+        // Cards
+        --card-spacing : 1.5rem;
+        
+        // Lists
+        --list-gap : var(--card-spacing);
+    }
+}
+
+@include responsive(lg) {
+    :root {
+        // Section spacings
+        --sec-sp-y: 8rem;
+        --sec-sp-x: 8vw;
+        
+        // Cards
+        --card-spacing : 1.75rem;
+
+        // Icon
+        --icon-size-lg : 5rem;
+
+        // vid-wrap
+        --video-spacing : #{var(--card-spacing)};
+
+        // Lists
+        --list-gap : calc(#{var(--card-spacing)} / 1.75);
+    }
+}
+
+@include responsive(xl) {
+    :root {
+        // Section spacings
+        --sec-sp-y: 8rem;
+        --sec-sp-x: 10vw;
+        
+        // Icon sizes
+        --icon-size : 1.75rem;
+
+        // Cards
+        --card-spacing : 2rem;
+
+        // Lists
+        --list-gap : #{var(--card-spacing)};
+    }
+}   

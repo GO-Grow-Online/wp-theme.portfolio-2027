@@ -1,0 +1,12 @@
+@forward 'utils/css-vars';
+@forward 'utils/reset';  
+
+body.wp-admin {
+    .acf-image-uploader .image-wrap img {
+        object-fit: contain!important;
+    }
+    
+    .acf-editor-wrap[data-toolbar="restricted"] > .wp-editor-tools{
+        display: none!important;
+    }
+}

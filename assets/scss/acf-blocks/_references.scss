@@ -1,0 +1,71 @@
+@use '../utils/_vars' as *; 
+  
+
+.references {
+    &__item {
+        min-width: 80vw;
+        position: relative;
+        overflow: visible;
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: calc(var(--card-spacing) * -1);
+            top: -3px;
+            height: 6px;
+            width: calc(100% + var(--card-spacing) * 2);
+
+            background: url($theme-path + "/assets/static/svg/slider-reference-trait.svg");
+            background-size: 66px 100%;
+            background-repeat: repeat-x;
+        } 
+    }
+
+    .preview--reference__rotate-wrapper {
+        transform-origin: top left;
+        transition: all $slow ease;
+    }
+
+    &__list {
+        margin-left: calc(var(--sec-sp-x) * -1);
+        width: 100vw;
+
+        padding-left: var(--sec-sp-x);
+        padding-right: var(--sec-sp-x);
+
+        position: relative;
+
+        &.js--drag.active .preview--reference__rotate-wrapper {
+            transform: scale(.95);
+        }
+    }
+}
+
+@include responsive(md) {
+    .references {
+        &__item {
+            min-width: 50vw;
+
+            &::after {
+                width: 200%;
+            }
+
+            &:first-child::after {
+                left: calc(var(--sec-sp-x) * -1);
+            } 
+            &:last-child::after {
+                left: inherit;
+                right: calc(var(--sec-sp-x) * -1);
+            } 
+        }
+    }
+}
+
+@include responsive(lg) {
+    .references {
+        &__item {
+            min-width: 33vw;
+        }
+    }
+}

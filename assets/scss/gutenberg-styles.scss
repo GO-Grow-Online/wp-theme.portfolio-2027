@@ -1,0 +1,24 @@
+@use 'utils/_vars' as *;
+
+@forward 'utils/css-vars';
+ 
+// General styles - type, buttons styles, section spacings,...
+@forward 'style'; 
+@forward 'critical-css'; 
+@forward 'acf-blocks/load_blocks'; 
+
+.editor-styles-wrapper {
+    /* Styles for the displayed post title */
+    .edit-post-visual-editor__post-title-wrapper {
+        padding-top: 1rem!important;
+        padding-bottom: 1rem!important;
+        margin: 0!important;
+        background-color: $light!important;
+        text-align: center!important;
+        
+        h1 {
+            font-size: 2rem!important;
+            margin-bottom: 0!important;
+        }
+    }
+}

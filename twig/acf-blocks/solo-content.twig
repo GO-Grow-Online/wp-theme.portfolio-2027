@@ -1,0 +1,23 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %}
+
+<div class="wrapper {% if b.two_col %}wrapper-lg-2col{% endif %} wrapper-align-start">
+    <div class="wrapper__col--full">
+        {% include 'elements/title.twig' with { title : b.title } %}
+    </div>
+    
+    <div class="{% if b.two_col %}wrapper__col--left{% endif %} wysiwyg">
+        {{ b.content1 }}
+    </div>
+    
+    {% if b.two_col %}
+    <div class="wrapper__col--right wysiwyg">
+        {{ b.content2 }}
+    </div>
+    {% endif %}
+
+    {% include "elements/buttons-group.twig" with { btn1 : b.btn_1, btn2 : b.btn_2 } %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+// vars.scss
+@use 'sass:color';
+
+// Url helper
+$theme-path : "/wp-content/themes/wp-theme.go-starter";
+
+// Breakpoints
+$bp-sm: 400px;
+$bp-md: 720px;
+$bp-lg: 1024px;
+$bp-xl: 1800px;
+
+// Fonts
+$font1 : 'Urbanist', sans-serif;
+$font2 : 'Vampiro', cursive, display, sans-serif;
+
+// Transitions
+$slow: 0.6s;
+$fast: 0.3s;
+$superfast: 0.1s;
+
+$fw-light : 200;
+$fw-regular : 400;
+$fw-bold : 700;
+$fw-black : 900;
+
+$bezier : cubic-bezier(0.83, 0, 0.17, 1);
+
+// z-index
+$ui : 1000;
+$contentUp : 500;
+$content : 10;
+$back : -10;
+
+// Border-radius
+$round: 1000px;
+
+// Shadows
+$shadow: 0px 10px 30px -10px #00000026;  
+$light-shadow:  0px 10px 40px -10px #00000012;
+
+// Colors 
+$dark : #1B204C;
+$light : rgba(#1B204C, 0.05);
+$about : #DC2153;
+$company : #FB8F2B;
+
+$failed : #c93131;
+$succes : #74a439;
+
+$whatsapp : #25d366;
+
+$white : #fff;
+
+$light : #f1f1f1;
+$light-80 : color.scale($light, $lightness: -20%);
+$light-60 : color.scale($light, $lightness: -40%);
+$light-40 : color.scale($light, $lightness: -60%);
+$light-20 : color.scale($light, $lightness: -80%);
+
+$text-color : $dark;
+
+$slider-primary : $dark;
+$slider-arrow-bg : $dark;
+$slider-arrow-color : $white;
+$slider-pagination-bg : $dark;
+
+// Section separation colors
+$sep-grad : $light;
+
+// Section color maps
+$section-colors: (
+  'dark': $dark,
+  'company': $company,
+  'about': $about,
+  'white': $white,
+);
+
+$text-colors: $section-colors;
+$bg-colors: $section-colors;
+
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}

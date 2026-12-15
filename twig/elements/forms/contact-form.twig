@@ -1,0 +1,63 @@
+<form id="{{ form_id }}" class="form ajax-form form--loaded" action="{{ theme.link }}/send_form.php" method="post">
+
+    <div class="form__field form__field--50">
+        <input class="form__field__input" required autocomplete="name" placeholder=" " type="text" name="name" id="{{ form_id }}-name">
+        <label class="form__field__label" for="{{ form_id }}-name">{{ __('Nom et prénom', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field form__field--50">
+        <input class="form__field__input" required autocomplete="email" placeholder=" " type="email" name="email" id="{{ form_id }}-email">
+        <label class="form__field__label" for="{{ form_id }}-email">{{ __('Email', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field form__field--50">
+        <input class="form__field__input" autocomplete="tel" placeholder=" " type="tel" name="phone" id="{{ form_id }}-phone">
+        <label class="form__field__label" for="{{ form_id }}-phone">{{ __('Téléphone (optionnel)', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field form__field--50">
+        <input class="form__field__input" autocomplete="organization" placeholder=" " type="text" name="company" id="{{ form_id }}-company">
+        <label class="form__field__label" for="{{ form_id }}-company">{{ __('Société (optionnel)', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field">
+        <input class="form__field__input" required placeholder=" " type="text" name="subject" id="{{ form_id }}-subject">
+        <label class="form__field__label" for="{{ form_id }}-subject">{{ __('Sujet', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field form__field--textarea">
+        <textarea class="form__field__textarea" placeholder=" " name="message" id="{{ form_id }}-message" rows="4"></textarea>
+        <label class="form__field__label" for="{{ form_id }}-message">{{ __('Message', 'Non-editable strings') }}</label>
+    </div>
+
+    <div class="form__field form__field--checkbox">
+        <input required type="checkbox" id="{{ form_id }}-consent" name="consent">
+        <label for="{{ form_id }}-consent">
+            {% if g.form_rgpd_msg is not empty %}
+                {{ g.form_rgpd_msg }}
+            {% else %}
+                {{ __("J'accepte que mes données soient utilisées pour répondre à ma demande", 'julienscheen') }}{% if g.privacy_policy_link.url is not empty %} (<a href="{{ g.privacy_policy_link.url }}" target="_blank" rel="noopener">{{ g.privacy_policy_link.title ?: __('politique de confidentialité', 'julienscheen') }}</a>){% endif %}.
+            {% endif %}
+        </label>
+    </div>
+
+    {# Last field must ALWAYS be the honeypot, otherwise, modify send_mail.php #}
+    <div class="form__field sr-only" aria-hidden="true">
+        <label class="form__field__label" for="{{ form_id }}-send">{{ __('Champ obligatoire', 'Non-editable strings') }}</label>
+        <input class="form__field__input" tabindex="-1" autocomplete="off" type="text" name="send" id="{{ form_id }}-send">
+    </div>
+
+    <div class="form__response form__response--succes" role="status" aria-live="polite">
+        {{ g.contact_form.success_msg ?: __('Merci ! Votre message a bien été envoyé, je vous réponds très vite.', 'julienscheen') }}
+    </div>
+    <div class="form__response form__response--failed form__message--failed" role="alert" aria-live="assertive">
+        {{ g.contact_form.failed_msg ?: __("Oups, une erreur s'est produite lors de l'envoi. Veuillez réessayer.", 'julienscheen') }}
+    </div>
+
+    <button type="submit" class="btn btn--lg btn--dark form__submit">
+        <span class="btn__label">{{ __('Envoyer le message', 'julienscheen') }}</span>
+        <span class="btn__icon icon" aria-hidden="true">{% include "assets/static/svg/icons/contact/send.svg" %}</span>
+    </button>
+</form>
+
+{% set form_id = empty %}

@@ -1,0 +1,124 @@
+///////////////////
+///// BUTTONS /////
+///////////////////
+
+@use '../../utils/vars' as *;
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--card-spacing);
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);      
+
+    & > *  {
+        margin: 0;
+    }
+}
+
+// Buttons
+.btn {
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    gap: .5em;
+
+    border-radius: var(--radius);
+    padding: .7em 1em;
+
+    font-weight: $fw-bold;
+    text-transform: uppercase;
+    color: var(--sec-color, currentColor);
+
+    transition: $fast $bezier;
+
+    &--1-1 {
+        width: 3rem;
+        height: 3rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__label {
+        &--sm {
+            display: block;
+            
+            @include responsive(lg) {
+                display: none;
+            }
+        }
+
+        &--lg {
+            display: none;
+
+            @include responsive(lg) {
+                display: block;
+            }
+        }
+    }
+
+    &:has(.btn__img) {
+        padding: .25rem;
+        background-color: $white;
+        border-radius: $round;
+
+        padding-left: 1rem;
+
+        .btn__img {
+            margin-left: .5rem;
+            img {
+                border-radius: $round;
+            }
+        }
+    }
+
+    &:not(.btn--n-h):hover {
+        background-color: $dark;
+        color: $white; 
+    }
+
+    &--light {
+        background-color: #00000011;
+        backdrop-filter: blur(1rem);
+    }
+
+    &--dark {
+        background-color: $dark;
+        color: $white;
+        border-radius: $round;
+        padding: .85em 1.5em;
+
+        &:not(.btn--n-h):hover {
+            background-color: $company;
+            color: $white;
+            transform: translateY(-2px);
+            box-shadow: $shadow;
+        }
+    }
+
+    &--lg {
+        padding: 1.05rem 1.85rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+    }
+
+    &--white {
+        background-color: $light;
+        color: $dark;
+        border: 1.5px solid rgba($dark, 0.12);
+        border-radius: $round;
+        padding: .85em 1.4em;
+
+        &:not(.btn--n-h):hover {
+            background-color: $dark;
+            border-color: $dark;
+            color: $white;
+        }
+    }
+}
+
+@include responsive(lg) {
+}

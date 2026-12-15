@@ -1,0 +1,21 @@
+{% if post_type is not empty %}
+
+    {% set col_num = post_type == "reference" ? 2 : 3 %}
+
+    {% if posts is not empty %}
+    <ul class="col-list col-list--{{ col_num }}col">
+        
+        {% for post in posts %}
+        <li class="col-list__item">
+            {% include "elements/teaser-" ~ post_type ~ ".twig" with { post : post } %}
+        </li>
+        {% endfor %}
+        
+    </ul>
+    {% else %}
+    <p class="h3">{{ __('Aucun produit trouvé dans cette catégorie', 'Non-editable strings') }}</p>
+    {% endif %}
+
+{% else %}
+<p>pas de pt</p>
+{% endif %}

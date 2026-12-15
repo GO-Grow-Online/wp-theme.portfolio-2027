@@ -1,0 +1,23 @@
+{% if collapses is not empty %}
+
+<ul class="collapse-list {{ collapse_classes is not empty ? 'collapse-list--' ~ collapse_classes : ''}}" itemscope itemtype="https://schema.org/FAQPage">
+    {% for item in collapses %}
+    {% if item.main_title is not empty and item.ctn is not empty  %}
+    <li class="collapse-list__item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button class="collapse-list__item__header" type="button">
+            <h3 itemprop="name">{{ item.main_title }}</h3>
+            <span class="icon" aria-hidden="true">
+                {% include 'assets/static/svg/icons/plus.svg' %}
+                {% include 'assets/static/svg/icons/minus.svg' %}
+            </span>
+        </button>
+        <div style="display: none;" aria-hidden="true" class="collapseList__item__body" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">{{ item.ctn }}</div></div>
+    </li>
+    {% endif %}
+    {% endfor %}
+</ul>
+
+{% endif %}
+
+
+{% set collapse_classes = empty %}

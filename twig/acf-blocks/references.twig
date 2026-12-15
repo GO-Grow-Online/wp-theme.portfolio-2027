@@ -1,0 +1,74 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %}
+
+{% include "elements/title.twig" with { title : b.title } %}
+
+<ul class="js--drag references__list" itemscope itemtype="https://schema.org/ItemList"{% if seo.portfolio_id %} itemid="{{ seo.portfolio_id }}"{% endif %}>
+{% for item in b.refs %}
+    {% set ref_date_iso = '' %}
+    {% set ref_date_year = '' %}
+    {% if item.date is not empty %}
+        {% set ref_date_iso = (item.date|length == 8 and item.date matches '/^\\d{8}$/') ? (item.date|slice(0, 4) ~ '-' ~ item.date|slice(4, 2) ~ '-' ~ item.date|slice(6, 2)) : item.date %}
+        {% set ref_date_year = ref_date_iso|slice(0, 4) %}
+    {% endif %}
+    <li class="references__item preview preview--reference" itemprop="itemListElement" itemscope itemtype="https://schema.org/CreativeWork" {% if item.color is not empty %}style="--item-color: {{ item.color }};"{% endif %}>
+        <span class="preview__meta">
+            {% if ref_date_iso is not empty %}
+                <time class="preview__date btn" datetime="{{ ref_date_iso }}" itemprop="dateCreated">{{ ref_date_year }}</time>
+            {% endif %}
+
+            {% if item.context is not empty %}
+                <span class="preview__detail" itemprop="genre">{{ item.context }}</span>
+            {% endif %}
+        </span>
+        <div class="preview--reference__rotate-wrapper">
+            <div class="js--drag-rotate">
+
+                <div class="preview__body">
+                    <h3 itemprop="name">{{ item.title }}</h3>
+                    <p itemprop="description">{{ item.desc }}</p>
+                    {% if item.link is not empty and item.link.url is not empty %}
+                        <a class="btn preview__link"
+                           href="{{ item.link.url }}"
+                           itemprop="url"
+                           {% if item.link.target %}target="{{ item.link.target }}" rel="noopener"{% endif %}>
+                            <span class="btn__label">{{ item.link.title ?: __('Visiter le projet', 'julienscheen') }}</span>
+                            {{ fa_icon('arrow-up-right') }}
+                        </a>
+                    {% endif %}
+                </div>
+
+                {% set image_args = {
+                    img: item.img,
+                    figcaption: true,
+                    class: "preview__img",
+                    seamless: true,
+                    sizes: [
+                        {
+                            media: '(max-width: 500px)', 
+                            size: [450, 350], 
+                            crop: true
+                        },
+                        {
+                            media: '(max-width: 900px)', 
+                            size: [650, 500], 
+                            crop: true
+                        }
+                    ]
+                } %}
+                {{ render_image(image_args) }}
+            </div>
+        </div>
+        {% if ref_date_iso is not empty %}
+            <meta itemprop="datePublished" content="{{ ref_date_iso }}">
+            <meta itemprop="copyrightYear" content="{{ ref_date_year }}">
+        {% endif %}
+        {% if seo.person_id %}<link itemprop="creator" href="{{ seo.person_id }}">{% endif %}
+        {% if seo.org_id and ((ref_date_year is not empty and ref_date_year >= 2024) or ('grow-online' in (item.link.url|default('')|lower)) or ('grow online' in (item.title|default('')|lower))) %}<link itemprop="publisher" href="{{ seo.org_id }}">{% endif %}
+        {% if item.img is not empty and item.img.url is not empty %}<link itemprop="image" href="{{ item.img.url }}">{% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

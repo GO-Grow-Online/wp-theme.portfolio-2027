@@ -1,0 +1,443 @@
+/////////////////
+///// FORMS /////
+/////////////////
+
+@use '../../utils/vars' as *;
+
+body:not(.wp-admin) {
+    input[type="checkbox"] {
+        $cb-size: 1.25rem;
+        $cb-border-w: 1.75px;
+
+        position: relative;
+        appearance: none;
+        background-color: transparent;
+        margin: 0.12rem 0 0;
+        font: inherit;
+        color: currentColor;
+        padding: 0;
+        flex-shrink: 0;
+
+        display: inline-block;
+        width: $cb-size;
+        height: $cb-size;
+        min-width: $cb-size;
+        min-height: $cb-size;
+
+        border: $cb-border-w solid var(--form-border-hover, rgba($dark, 0.38));
+        border-radius: 0.35rem;
+        cursor: pointer;
+
+        transition: border-color $fast $bezier, background-color $fast $bezier;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            transform: rotate(220deg) scale(0);
+            background-color: var(--form-check-tick, #{$white});
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-origin: center center;
+            clip-path: polygon(18% 48%, 6% 62%, 44% 92%, 94% 24%, 80% 12%, 42% 64%);
+        }
+
+        &:hover {
+            border-color: var(--form-accent, var(--sec-color, #{$dark}));
+        }
+
+        &:focus-visible {
+            outline: none;
+            border-color: var(--form-accent, var(--sec-color, #{$dark}));
+        }
+
+        &:checked {
+            background-color: var(--form-accent, var(--sec-color, #{$dark}));
+            border-color: var(--form-accent, var(--sec-color, #{$dark}));
+
+            &::before {
+                transform: rotate(0deg) scale(0.62);
+            }
+        }
+    }
+
+    select {
+        padding-right: 2rem;
+        appearance: none;
+        cursor: pointer;
+
+        option {
+            font-weight: $fw-regular;
+            color: $text-color;
+            background-color: $white;
+            padding: 0.75rem;
+        }
+
+        & + .icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            scale: 0.75;
+            pointer-events: none;
+            color: var(--form-ink-muted, rgba($dark, 0.55));
+            transition: transform $fast $bezier, color $fast $bezier;
+        }
+    }
+
+    .form {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1.5rem;
+
+        &__field {
+            position: relative;
+            grid-column: 1 / -1;
+            width: 100%;
+            min-width: 0;
+            color: var(--form-ink, #{$dark});
+
+            // Soulignement d'état animé (focus, valid, invalid) sur tous les champs texte/select
+            &:not(&--checkbox):not(.sr-only) {
+                border-bottom: 1.5px solid var(--form-border-idle, rgba($dark, 0.22));
+                transition: border-color 0.25s ease;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: -1.5px;
+                    height: 2.5px;
+                    background-color: var(--form-accent, var(--sec-color, #{$dark}));
+                    transform: scaleX(0);
+                    transform-origin: left center;
+                    pointer-events: none;
+                    transition:
+                        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.25s ease;
+                }
+
+                &:hover {
+                    border-bottom-color: var(--form-border-hover, rgba($dark, 0.48));
+                }
+            }
+
+            &__input,
+            &__textarea,
+            &__select {
+                position: relative;
+                display: block;
+                width: 100%;
+                padding: 0.8rem 0 0.7rem;
+
+                font-size: 1rem;
+                font-weight: 500;
+                line-height: 1.5;
+                color: var(--form-ink, #{$dark});
+
+                background-color: transparent !important;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none !important;
+                cursor: text;
+
+                &:focus {
+                    outline: none !important;
+                }
+
+                &::placeholder {
+                    color: transparent;
+                }
+
+                // Empêche le fond jaune/bleu natif d'autofill Chrome
+                &:-webkit-autofill,
+                &:-webkit-autofill:hover,
+                &:-webkit-autofill:focus {
+                    -webkit-text-fill-color: var(--form-ink, #{$dark});
+                    transition: background-color 9999s ease-in-out 0s;
+                }
+            }
+
+            &__textarea {
+                min-height: 6.5rem;
+                resize: vertical;
+            }
+
+            &__label {
+                position: absolute;
+                top: 0.8rem;
+                left: 0;
+                right: 0;
+                z-index: 1;
+
+                display: block;
+                line-height: 1.5;
+                font-size: 0.96rem;
+                font-weight: 600;
+                color: var(--form-ink-muted, rgba($dark, 0.52));
+
+                pointer-events: none;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+
+                opacity: 1;
+                transform: translateX(0);
+                transition:
+                    opacity 0.24s ease,
+                    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    color 0.24s ease;
+            }
+
+            &:has(*:required):not(&--checkbox) {
+                .form__field__label::after {
+                    content: " *";
+                    color: var(--form-required-color, #{$about});
+                    font-weight: $fw-bold;
+                }
+            }
+
+            // Le label disparaît totalement au focus ou dès qu'une valeur est saisie/sélectionnée
+            &--focus,
+            &--complete,
+            &:focus-within {
+                .form__field__label {
+                    opacity: 0;
+                    transform: translateX(1.25rem);
+                }
+            }
+
+            &__input:not(:placeholder-shown) + .form__field__label,
+            &__textarea:not(:placeholder-shown) + .form__field__label {
+                opacity: 0;
+                transform: translateX(1.25rem);
+            }
+
+            // État complété neutre (ex. champ optionnel rempli)
+            &--complete:not(&--checkbox):not(.sr-only) {
+                border-bottom-color: var(--form-border-hover, rgba($dark, 0.45));
+            }
+
+            // État valide : border-bottom vert ($succes)
+            &--valid:not(&--checkbox):not(.sr-only) {
+                border-bottom-color: rgba($succes, 0.35);
+
+                &::after {
+                    background-color: $succes;
+                    transform: scaleX(1);
+                }
+            }
+
+            // État invalide / erreur : border-bottom rouge ($failed)
+            &--invalid:not(&--checkbox):not(.sr-only),
+            &--error:not(&--checkbox):not(.sr-only) {
+                border-bottom-color: rgba($failed, 0.4);
+
+                &::after {
+                    background-color: $failed;
+                    transform: scaleX(1);
+                }
+
+                .form__field__label {
+                    color: $failed;
+                }
+            }
+
+            // État focus : priorité visuelle sur la ligne accentuée qui se déploie de gauche à droite
+            &--focus:not(&--checkbox):not(.sr-only),
+            &:focus-within:not(&--checkbox):not(.sr-only) {
+                &::after {
+                    background-color: var(--form-accent, var(--sec-color, #{$dark}));
+                    transform: scaleX(1);
+                }
+
+                .form__field__select + .icon {
+                    transform: translateY(-50%) rotate(180deg);
+                    color: var(--form-accent, var(--sec-color, #{$dark}));
+                }
+            }
+
+            &--checkbox {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding-top: 0.4rem;
+
+                label {
+                    margin: 0;
+                    font-size: 0.875rem;
+                    line-height: 1.5;
+                    font-weight: 500;
+                    color: var(--form-ink-muted, rgba($dark, 0.7));
+                    cursor: pointer;
+
+                    a {
+                        color: var(--form-ink, #{$dark});
+                        font-weight: $fw-bold;
+                        text-decoration: underline;
+                        text-underline-offset: 3px;
+                        text-decoration-color: var(--form-border-hover, rgba($dark, 0.35));
+                        transition: color $fast $bezier, text-decoration-color $fast $bezier;
+
+                        &:hover {
+                            color: var(--form-accent, var(--sec-color, #{$dark}));
+                            text-decoration-color: var(--form-accent, var(--sec-color, #{$dark}));
+                        }
+                    }
+                }
+
+                &.form__field--error,
+                &.form__field--invalid {
+                    input[type="checkbox"] {
+                        border-color: $failed;
+                    }
+
+                    label {
+                        color: $failed;
+                    }
+                }
+
+                &.form__field--valid {
+                    input[type="checkbox"] {
+                        border-color: $succes;
+                        background-color: $succes;
+                    }
+                }
+            }
+        }
+
+        .form__response {
+            grid-column: 1 / -1;
+            display: none;
+            padding: 0.85rem 0;
+            border-bottom: 2px solid currentColor;
+            font-size: 0.92rem;
+            font-weight: $fw-bold;
+            line-height: 1.45;
+            text-align: left;
+
+            &--succes {
+                color: $succes;
+            }
+
+            &--failed {
+                color: $failed;
+            }
+
+            p {
+                margin: 0;
+
+                & + p {
+                    margin-top: 0.35rem;
+                }
+            }
+        }
+
+        &.form--succes .form__response--succes,
+        &.form--failed .form__response--failed {
+            display: block;
+            animation: appear 0.35s $bezier both;
+        }
+
+        & > .btn[type="submit"],
+        &__submit {
+            grid-column: 1 / -1;
+            width: 100%;
+            justify-content: center;
+            margin-top: 0.6rem;
+            gap: 0.7rem;
+
+            .btn__icon {
+                width: 1.15rem;
+                height: 1.15rem;
+                transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            &:hover {
+                background-color: var(--form-submit-hover, #{$company});
+
+                .btn__icon {
+                    transform: translate(3px, -2px);
+                }
+            }
+        }
+    }
+}
+
+.form.js--add-to-cart {
+    .form__response {
+        position: relative;
+        overflow: hidden;
+        color: $text-color;
+
+        display: flex;
+        align-items: center;
+        gap: var(--card-spacing);
+
+        height: 0;
+        padding: 0;
+        border: 0;
+        font-weight: $fw-bold;
+        pointer-events: none;
+        transition: all $fast $bezier;
+    }
+
+    &.form--succes {
+        .form__response {
+            height: auto;
+            padding: 0.85rem 0;
+            pointer-events: all;
+        }
+    }
+}
+
+@media (min-width: 540px) {
+    body:not(.wp-admin) {
+        .form {
+            gap: 1.6rem 2.25rem;
+
+            &__field {
+                &--50,
+                &--half {
+                    grid-column: span 6;
+                }
+            }
+        }
+    }
+}
+
+@include responsive(md) {
+    body:not(.wp-admin) {
+        .form {
+            &__field {
+                &--25 {
+                    grid-column: span 3;
+                }
+
+                &--33,
+                &--third {
+                    grid-column: span 4;
+                }
+
+                &--66,
+                &--two-third {
+                    grid-column: span 8;
+                }
+            }
+
+            & > .btn[type="submit"],
+            &__submit {
+                width: auto;
+                justify-self: start;
+                padding-left: 2.15rem;
+                padding-right: 2.15rem;
+            }
+        }
+    }
+}

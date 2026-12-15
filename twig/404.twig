@@ -1,0 +1,47 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<section class="page-404 sep sep-bottom">
+		<div class="wrapper">
+			{% set content = g.page_404.content %}
+
+			<div class="ctn">
+				{% set title = content.title %}
+
+				{% if title.main_title is not empty %}
+				<h1>
+					{% if title.st %}<span>{{ title.st }}</span>{% endif %}
+					{{ title.main_title }}
+				</h1>
+				{% else %}
+				<h1>
+					<span>{{ __('Oups,', 'julienscheen') }}</span>
+					{{ __('Erreur 404', 'julienscheen') }}
+				</h1>
+				{% endif %}
+				{% set title = null %}
+
+				<div class="wysiwyg">
+					{% if content.ctn is not empty %}
+						{{ content.ctn }}
+					{% else %}
+						<p>{{ __("La page que vous recherchez n'existe pas ou a été déplacée.", 'julienscheen') }}</p>
+					{% endif %}
+				</div>
+
+				<div class="btn-group">
+					{% if content.btn.link.url is not empty %}
+						{% include "elements/button.twig" with { btn : content.btn, btn_classes : 'btn--dark btn--lg' } %}
+					{% else %}
+						<a href="{{ site.link }}" class="btn btn--dark btn--lg">
+							<span class="btn__label">{{ __("Retour à l'accueil", 'julienscheen') }}</span>
+						</a>
+					{% endif %}
+				</div>
+			</div>
+
+			{% set content = null %}
+
+		</div>
+	</section>
+{% endblock %}

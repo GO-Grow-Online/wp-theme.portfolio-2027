@@ -1,0 +1,20 @@
+{
+    "version": 2,
+    "settings": {
+        "color": {
+            "palette": [
+                {
+                    "name": "primary",
+                    "slug": "primary",
+                    "color": "#f1f1f1"
+                },
+                {
+                    "name": "Special",
+                    "slug": "pretty",
+                    "color": "radial-gradient(rgba(0, 0, 0, 0.05) 4.5px, transparent 4.5px), radial-gradient(rgba(0, 0, 0, 0.05) 4.5px, transparent 4.5px)"
+                }
+            ],
+            "custom": false
+        }
+    }
+}

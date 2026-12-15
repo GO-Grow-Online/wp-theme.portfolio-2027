@@ -1,0 +1,52 @@
+<head>
+    <meta charset="{{ site.charset }}" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="author" href="{{ site.theme.link }}/humans.txt" />
+    <link rel="pingback" href="{{ site.pingback_url }}" />
+    <link rel="profile" href="https://gmpg.org/xfn/11" />
+    
+    <!-- Preload Fonts (Core Web Vitals) -->
+    <link rel="preload" href="{{ theme.link }}/assets/static/fonts/urbanist.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="{{ theme.link }}/assets/static/fonts/vampiro.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Critical CSS -->
+    <style>{% include "assets/css/critical.css" %}</style>
+
+    <!-- Non-critical CSS -->
+    <link rel="preload" href="{{ theme.link }}/assets/css/style.css" as="style" />
+    <link rel="stylesheet" href="{{ theme.link }}/assets/css/style.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="{{ theme.link }}/assets/css/style.css" /></noscript>
+
+    {{ fn('wp_head') }}
+    
+    <!-- Favicon is handled in Wordpress -->
+
+    {% set gtm_id = "" %}
+    {% if gtm_id %}
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ gtm_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', '{{ gtm_id }}');
+    </script>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        if(localStorage.getItem('consentMode') === null){
+            gtag('consent', 'default', {
+            {% for setting in cookies_cfg|filter(setting => setting.active == true) %}
+                '{{ setting.slug }}': 'denied',
+            {% endfor %}
+            });
+        } else {
+            gtag('consent', 'default', JSON.parse(localStorage.getItem('consentMode')));
+        }
+    </script>    
+    {% endif %}
+</head>

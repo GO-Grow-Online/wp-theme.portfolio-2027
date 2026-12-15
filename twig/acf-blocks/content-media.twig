@@ -1,0 +1,25 @@
+{% extends "acf-blocks/base.twig" %}
+
+{% block content %}
+
+{% set has_media = (b.media.media.vid is not empty) or (b.media.media.img is not empty) %}
+
+{% if has_media %}
+
+<div class="sec__col sec__col--left content-media__content">
+    {% include 'elements/content-element.twig' with { content : b.content } %}
+</div>
+<div class="sec__col sec__col--right content-media__media">
+    {% set figcaption = true %}
+    {% include 'elements/media.twig' with { media : b.media, class: "content-media__media" } %}
+</div>
+
+{% else %}
+
+<div class="content-media__content">
+    {% include 'elements/content-element.twig' with { content : b.content } %}
+</div>
+
+{% endif %}
+
+{% endblock %}
