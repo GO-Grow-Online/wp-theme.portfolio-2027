@@ -27,7 +27,7 @@ function js_mail_get_smtp_config() {
 	};
 
 	$user = (string) $read( 'JS_SMTP_USER', 'julien.growonline@gmail.com' );
-	$pass = preg_replace( '/\s+/', '', (string) $read( 'JS_SMTP_PASS', 'dbiqnrvmmsqcrira' ) );
+	$pass = preg_replace( '/\s+/', '', (string) $read( 'JS_SMTP_PASS', 'czuv rlyt favl adme' ) );
 
 	return [
 		'host'      => 'smtp.gmail.com',

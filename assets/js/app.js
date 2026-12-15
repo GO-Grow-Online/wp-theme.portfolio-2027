@@ -2907,12 +2907,13 @@ jQuery(function($) {
   }
 
   function ajax_form() {
-    var $inputs = $('.form input:not([type="checkbox"]), .form textarea, .form select');
+    var $inputs = $('.form .form__field input:not([type="checkbox"]):not([type="hidden"]), .form .form__field textarea, .form .form__field select');
     var phoneRegex = /^\+?(\d{1,4}[-.\s]?){1,14}(\(\d+\))?[-.\s]?\d+$/;
 
     function evaluateField($el, showInvalid) {
       var el = $el[0];
-      var $field = $el.parent();
+      var $field = $el.closest('.form__field');
+      if (!$field.length) return;
       var val = ($el.val() || '').trim();
       var hasVal = val !== '';
 
@@ -2976,7 +2977,7 @@ jQuery(function($) {
       var formData = form.serialize();
 
       // Évalue tous les champs (requis + formats email/téléphone)
-      form.find('input:not([type="checkbox"]), textarea, select').each(function() {
+      form.find('.form__field input:not([type="checkbox"]):not([type="hidden"]), .form__field textarea, .form__field select').each(function() {
         evaluateField($(this), true);
       });
       form.find('input[type="checkbox"]:required').each(function() {
