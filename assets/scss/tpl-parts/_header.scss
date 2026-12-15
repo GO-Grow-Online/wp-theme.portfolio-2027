@@ -231,15 +231,27 @@ body.header__nav--open {
 
 @include responsive(lg) {
     .header {
+        position: fixed;
+        top: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: $ui;
+
+        display: flex;
+        align-items: stretch;
+        gap: 0.65rem;
+        max-width: calc(100% - var(--sec-sp-x) * 2);
+
         &__nav {
-            top: 1.25rem;
-            left: 50%;
+            position: relative;
+            top: auto;
+            left: auto;
             bottom: auto;
-            transform: translateX(-50%);
+            transform: none;
             transform-origin: top center;
 
             width: max-content;
-            max-width: calc(100% - var(--sec-sp-x) * 2);
+            max-width: 100%;
             max-height: none;
             overflow: visible;
 
@@ -346,10 +358,26 @@ body.header__nav--open {
         }
 
         &__bottom-bar {
+            position: static;
+            bottom: auto;
+            left: auto;
+            width: auto;
+            padding: 0;
+            pointer-events: auto;
+            align-items: stretch;
             justify-content: flex-end;
+            flex-shrink: 0;
 
             .btn-menu {
                 display: none;
+            }
+
+            &__whatsapp {
+                height: auto;
+                min-width: auto;
+                padding: 0 1.35rem;
+                white-space: nowrap;
+                box-shadow: 0 10px 35px -10px rgba($whatsapp, 0.45);
             }
         }
     }
@@ -360,10 +388,10 @@ body.header__nav--open {
     }
 
     body.header__nav--open .header__nav {
-        transform: translateX(-50%);
+        transform: none;
     }
 
-    body.admin-bar .header__nav {
+    body.admin-bar .header {
         top: calc(32px + 1rem);
     }
 }
