@@ -30,14 +30,14 @@ function js_mail_get_smtp_config() {
 	$pass = preg_replace( '/\s+/', '', (string) $read( 'JS_SMTP_PASS', 'dbiqnrvmmsqcrira' ) );
 
 	return [
-		'host'      => (string) $read( 'JS_SMTP_HOST', 'smtp.gmail.com' ),
-		'port'      => (int) $read( 'JS_SMTP_PORT', 465 ),
-		'secure'    => (string) $read( 'JS_SMTP_SECURE', 'ssl' ), // 'ssl' (465) or 'tls' (587)
-		'user'      => $user,
+		'host'      => 'smtp.gmail.com',
+		'port'      => 465,
+		'secure'    => 'ssl',
+		'user'      => 'julien.growonline@gmail.com',
 		'pass'      => $pass,
-		'from'      => (string) $read( 'JS_SMTP_FROM', $user ),
-		'from_name' => (string) $read( 'JS_SMTP_FROM_NAME', get_bloginfo( 'name' ) ?: 'Julien Scheen' ),
-		'to'        => (string) $read( 'JS_SMTP_TO', 'julien.growonline@gmail.com' ),
+		'from'      => 'julien.growonline@gmail.com',
+		'from_name' => 'Julien Scheen',
+		'to'        => 'julien.growonline@gmail.com',
 	];
 }
 
